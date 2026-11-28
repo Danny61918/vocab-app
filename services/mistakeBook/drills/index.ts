@@ -2,6 +2,7 @@ import { DrillItem } from './types';
 import drills20261028 from './2026-10-28';
 import drills20261104 from './2026-11-04';
 import drills20261110 from './2026-11-10';
+import presentContinuous from './supp/presentContinuous';
 import genPresentSimple from './supp/genPresentSimple';
 import suppPossessivePluralPronoun from './supp/possessivePluralPronoun';
 import suppCountBeModal from './supp/countBeModal';
@@ -21,6 +22,7 @@ import { KID_EXPLAIN } from './kidExplain';
 // (ids look like `supp.<skillId>#vN`, no seed mistake).
 const RAW_DRILLS: DrillItem[] = [
   // Newest exam first: ties inside a skill are broken by position in this list, so the most recent mistakes surface first.
+  ...presentContinuous,
   ...drills20261110,
   ...drills20261028,
   ...drills20261104,
