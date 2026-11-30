@@ -217,10 +217,10 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
                    <button
                      disabled={!owned || shinyOwned}
                      onClick={(e) => { e.stopPropagation(); startBattle(cat, true); }}
-                     className={`mt-4 w-full flex items-center gap-3 rounded-2xl border-4 px-3 py-2 text-left font-black transition-all ${owned && !shinyOwned ? 'bg-amber-50 border-amber-300 hover:bg-amber-100 active:scale-95' : 'bg-slate-50 border-slate-200 opacity-70'}`}
+                     className={`mt-4 w-full flex flex-col items-center gap-1 rounded-2xl border-4 px-3 py-3 text-center font-black transition-all ${owned && !shinyOwned ? 'bg-amber-50 border-amber-300 hover:bg-amber-100 active:scale-95' : 'bg-slate-50 border-slate-200 opacity-70'}`}
                    >
-                     <img src={shiny.image} style={{filter: shiny.filter}} className={`w-14 h-14 object-contain shrink-0 ${owned ? '' : 'grayscale opacity-60'}`} />
-                     <span className="flex flex-col text-sm leading-snug">
+                     <img src={shiny.image} style={{filter: shiny.filter}} className={`w-28 h-28 object-contain shrink-0 ${owned ? '' : 'grayscale opacity-60'}`} />
+                     <span className="flex flex-col items-center text-sm leading-snug">
                        <span className="text-amber-700">⭐ {shiny.name}</span>
                        <span className="text-slate-500">
                          {shinyOwned ? '✅ 已收服' : owned ? `閃光進度 ${shinyDays} / ${ELITE_DAYS_REQUIRED} 天` : '先收服牠，才能挑戰'}
