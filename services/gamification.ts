@@ -25,6 +25,7 @@ export const bossDaysWon = (bossId: number): number => (getBossWins()[bossId] ??
 export const recordBossWin = (
     bossId: number,
     today: string = new Date().toLocaleDateString('en-CA'),
+    required: number = BOSS_DAYS_REQUIRED,
 ): { days: number; required: number; owned: boolean; newlyUnlocked: boolean } => {
     const wins = getBossWins();
     const days = new Set(wins[bossId] ?? []);
@@ -32,9 +33,27 @@ export const recordBossWin = (
     wins[bossId] = [...days].sort();
     localStorage.setItem(STORAGE_KEY_BOSS_WINS, JSON.stringify(wins));
     const alreadyOwned = !!readUserData().ownedMonsters[bossId] || loadLevelProgress().unlockedMonsters.includes(bossId);
-    const newlyUnlocked = !alreadyOwned && days.size >= BOSS_DAYS_REQUIRED;
+    const newlyUnlocked = !alreadyOwned && days.size >= required;
     if (newlyUnlocked) unlockMonster(bossId);
-    return { days: days.size, required: BOSS_DAYS_REQUIRED, owned: alreadyOwned || newlyUnlocked, newlyUnlocked };
+    return { days: days.size, required, owned: alreadyOwned || newlyUnlocked, newlyUnlocked };
+};
+
+// Shiny (閃光) revisit: a recoloured copy of an owned grammar boss, earned by beating that boss's harder "elite"
+// battle on this many different days. Wins are stored in the same boss-wins map under the shiny id, so the
+// ordinary boss's own days never count toward it.
+export const ELITE_DAYS_REQUIRED = 10;
+// Paid on top of BOSS_WIN_COINS for the first elite win of the day on the boss designated for that day.
+export const ELITE_VISIT_BONUS_COINS = 150;
+export const SHINY_ID_OFFSET = 1000;
+export const shinyIdFor = (bossId: number): number => SHINY_ID_OFFSET + bossId;
+
+export const recordEliteWin = (
+    bossId: number,
+    today: string = new Date().toLocaleDateString('en-CA'),
+): { days: number; required: number; owned: boolean; newlyUnlocked: boolean; firstToday: boolean } => {
+    const shinyId = shinyIdFor(bossId);
+    const firstToday = !(getBossWins()[shinyId] ?? []).includes(today);
+    return { ...recordBossWin(shinyId, today, ELITE_DAYS_REQUIRED), firstToday };
 };
 export const DRILL_ROUND_COINS = 50;
 // One-off bonus the day a streak reaches this length.

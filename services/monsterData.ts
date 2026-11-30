@@ -206,4 +206,9 @@ export const MONSTER_DATA: Record<number, Monster> = {
   190: { id: 190, name: '小雪怪', image: 'monsters/mon_n072.webp', filter: '' },
   191: { id: 191, name: '小海怪', image: 'monsters/mon_n073.webp', filter: '' },
   192: { id: 192, name: '年獸', image: 'monsters/mon_n074.webp', filter: '' },
+  // --- Shiny (閃光) versions of grammar bosses: id = 1000 + boss id (gamification.shinyIdFor). Earned in the elite
+  // battle, never drawn (isLegendary keeps them out of the gacha and every random pool). Same art, recoloured.
+  1026: { id: 1026, name: '閃光永恆機甲', image: 'monsters/mon_23.webp', filter: 'hue-rotate(150deg) saturate(1.5) drop-shadow(0 0 18px gold)', isLegendary: true },
+  1027: { id: 1027, name: '閃光烈焰之舞', image: 'monsters/mon_22.webp', filter: 'hue-rotate(190deg) saturate(1.5) drop-shadow(0 0 18px gold)', isLegendary: true },
+  1030: { id: 1030, name: '閃光格鬥鋼拳', image: 'monsters/mon_28.webp', filter: 'hue-rotate(110deg) saturate(1.5) drop-shadow(0 0 18px gold)', isLegendary: true },
 };

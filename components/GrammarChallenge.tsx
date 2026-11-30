@@ -4,7 +4,8 @@ import { GRAMMAR_QUESTIONS, GRAMMAR_BOSS_MAP } from '../services/grammarData';
 import { pickBattleQuestions } from '../services/grammarQueue';
 import { MONSTER_DATA } from '../services/monsterData';
 import { saveResult } from '../services/storage';
-import { awardCoins, BOSS_WIN_COINS, BOSS_DAYS_REQUIRED, bossDaysWon, getUserData, recordBossWin } from '../services/gamification';
+import { awardCoins, BOSS_WIN_COINS, BOSS_DAYS_REQUIRED, ELITE_DAYS_REQUIRED, ELITE_VISIT_BONUS_COINS, bossDaysWon, getUserData, recordBossWin, recordEliteWin, shinyIdFor } from '../services/gamification';
+import { ELITE_BOSS_HP, ELITE_HEARTS, hasElite, pickEliteQuestions, todaysVisitCategory } from '../services/grammarElite';
 import { logAnswer, makeWordKey } from '../services/answerLog';
 import { XCircle, ArrowRight, Home, Heart } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -27,7 +28,12 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
   const [phase, setPhase] = useState<'select' | 'battle' | 'victory' | 'defeat'>('select');
   const [selectedCategory, setSelectedCategory] = useState<GrammarCategory | null>(null);
   const [bossId, setBossId] = useState<number | null>(null);
-  const [bossProgress, setBossProgress] = useState<{ days: number; required: number; owned: boolean; newlyUnlocked: boolean } | null>(null);
+  const [bossProgress, setBossProgress] = useState<{ days: number; required: number; owned: boolean; newlyUnlocked: boolean; firstToday?: boolean } | null>(null);
+  // Elite (閃光) revisit battle: harder questions, fewer hearts, earns the shiny version of an owned boss.
+  const [isElite, setIsElite] = useState(false);
+  const [maxBossHp, setMaxBossHp] = useState(15);
+  const [maxHearts, setMaxHearts] = useState(3);
+  const [visitBonus, setVisitBonus] = useState(false);
   
   // Battle states
   const [questions, setQuestions] = useState<GrammarQuestion[]>([]);
@@ -59,9 +65,15 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
   const bossHpRef = useRef(15);
   const playerHpRef = useRef(3);
 
-  const startBattle = (category: GrammarCategory) => {
+  const startBattle = (category: GrammarCategory, elite = false) => {
     setSelectedCategory(category);
     setBossId(GRAMMAR_BOSS_MAP[category]);
+    setIsElite(elite);
+    setVisitBonus(false);
+    const hp = elite ? ELITE_BOSS_HP : 15;
+    const hearts = elite ? ELITE_HEARTS : 3;
+    setMaxBossHp(hp);
+    setMaxHearts(hearts);
 
     // Get all questions matching category
     const categoryQuestions = GRAMMAR_QUESTIONS.filter(q => q.category === category);
@@ -71,14 +83,14 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
     // 17 answers (15 hits to win; 3 hearts to lose = 15 + 2 misses or 14 + 3
     // misses), so queue exactly that many: extra unplayed questions would be
     // counted as "seen" and burn through the pool.
-    const battleQueue = pickBattleQuestions(category, categoryQuestions, 17);
+    const battleQueue = elite ? pickEliteQuestions(category) : pickBattleQuestions(category, categoryQuestions, 17);
 
     setQuestions(battleQueue);
     setCurrentQIndex(0);
-    setBossHp(15);
-    setPlayerHp(3);
-    bossHpRef.current = 15;
-    playerHpRef.current = 3;
+    setBossHp(hp);
+    setPlayerHp(hearts);
+    bossHpRef.current = hp;
+    playerHpRef.current = hearts;
     correctCountRef.current = 0;
     wrongCountRef.current = 0;
     questionShownAtRef.current = Date.now();
@@ -148,8 +160,17 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
     const finalPlayerHp = playerHpRef.current;
 
     if (wasCorrect && finalBossHp <= 0) {
-       if (bossId) setBossProgress(recordBossWin(bossId));
-       awardCoins(BOSS_WIN_COINS);
+       if (bossId && isElite) {
+         const res = recordEliteWin(bossId);
+         setBossProgress(res);
+         const designated = selectedCategory !== null && todaysVisitCategory((id) => !!getUserData().ownedMonsters[id]) === selectedCategory;
+         const bonus = designated && res.firstToday;
+         setVisitBonus(bonus);
+         awardCoins(BOSS_WIN_COINS + (bonus ? ELITE_VISIT_BONUS_COINS : 0));
+       } else {
+         if (bossId) setBossProgress(recordBossWin(bossId));
+         awardCoins(BOSS_WIN_COINS);
+       }
        setPhase('victory');
        confetti({ particleCount: 200, zIndex: 9999 });
        finishGrammarSession();
@@ -167,13 +188,19 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
           className="absolute top-4 left-4 bg-slate-200 text-slate-700 text-2xl font-bold py-3 px-6 rounded-2xl shadow-sm"
         >⬅️ 回大廳</button>
         <h1 className="text-5xl font-black text-rose-600 mb-4 mt-8 drop-shadow-md">⚔️ 文法大頭目討伐戰</h1>
-        <p className="text-xl text-slate-500 mb-8 font-bold">選擇你要討伐的魔王，答對 15 題打倒魔王，在 {BOSS_DAYS_REQUIRED} 個不同的日子打贏牠，就能收服回家！<br/>(注意：被打掉 3 顆愛心就輸囉)</p>
+        <p className="text-xl text-slate-500 mb-8 font-bold">選擇你要討伐的魔王，答對 15 題打倒魔王，在 {BOSS_DAYS_REQUIRED} 個不同的日子打贏牠，就能收服回家！<br/>(注意：被打掉 3 顆愛心就輸囉)<br/>收服之後，還有更難的「⭐ 閃光挑戰」：在 {ELITE_DAYS_REQUIRED} 個不同的日子打贏，就能得到閃光版！</p>
         
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 w-full mt-4">
           {Object.entries(GRAMMAR_BOSS_MAP).map(([category, mId]) => {
             const monster = MONSTER_DATA[mId];
             const owned = !!getUserData().ownedMonsters[mId];
             const days = Math.min(bossDaysWon(mId), BOSS_DAYS_REQUIRED);
+            const cat = category as GrammarCategory;
+            const eliteOn = hasElite(cat);
+            const shiny = MONSTER_DATA[shinyIdFor(mId)];
+            const shinyOwned = !!shiny && !!getUserData().ownedMonsters[shinyIdFor(mId)];
+            const shinyDays = Math.min(bossDaysWon(shinyIdFor(mId)), ELITE_DAYS_REQUIRED);
+            const visitToday = eliteOn && owned && todaysVisitCategory((id) => !!getUserData().ownedMonsters[id]) === cat;
             return (
               <div key={category} onClick={() => startBattle(category as GrammarCategory)} className="bg-white rounded-[3rem] p-6 border-b-8 border-rose-300 shadow-xl cursor-pointer hover:bg-rose-50 hover:scale-[1.03] transition-all flex flex-col items-center border-4">
                  <div className="w-32 h-32 mb-6">
@@ -186,6 +213,22 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
                  <span className={`mt-3 px-3 py-1 rounded-xl font-black text-sm ${owned ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}`}>
                     {owned ? '✅ 已收服' : `收服進度 ${days} / ${BOSS_DAYS_REQUIRED} 天`}
                  </span>
+                 {shiny && (
+                   <button
+                     disabled={!owned || shinyOwned}
+                     onClick={(e) => { e.stopPropagation(); startBattle(cat, true); }}
+                     className={`mt-4 w-full flex items-center gap-3 rounded-2xl border-4 px-3 py-2 text-left font-black transition-all ${owned && !shinyOwned ? 'bg-amber-50 border-amber-300 hover:bg-amber-100 active:scale-95' : 'bg-slate-50 border-slate-200 opacity-70'}`}
+                   >
+                     <img src={shiny.image} style={{filter: shiny.filter}} className={`w-14 h-14 object-contain shrink-0 ${owned ? '' : 'grayscale opacity-60'}`} />
+                     <span className="flex flex-col text-sm leading-snug">
+                       <span className="text-amber-700">⭐ {shiny.name}</span>
+                       <span className="text-slate-500">
+                         {shinyOwned ? '✅ 已收服' : owned ? `閃光進度 ${shinyDays} / ${ELITE_DAYS_REQUIRED} 天` : '先收服牠，才能挑戰'}
+                       </span>
+                       {visitToday && !shinyOwned && <span className="text-rose-600">🎁 今日回訪：金幣加碼！</span>}
+                     </span>
+                   </button>
+                 )}
               </div>
             )
           })}
@@ -198,7 +241,7 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
   if (phase === 'battle') {
     const currentQuestion = questions[currentQIndex];
     if (!currentQuestion) return null;
-    const monster = MONSTER_DATA[bossId!];
+    const monster = MONSTER_DATA[isElite ? shinyIdFor(bossId!) : bossId!];
 
     const maskedSentence = currentQuestion.sentenceContext.split('___').map((part, idx, arr) => (
       <React.Fragment key={idx}>
@@ -221,7 +264,7 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
            {/* Player HP */}
            <div className="flex items-center gap-1 bg-slate-800 px-4 py-3 rounded-2xl border-2 border-slate-700">
               <span className="text-lg font-bold text-slate-400 mr-2 hidden md:inline">愛心</span>
-              {[...Array(3)].map((_, i) => (
+              {[...Array(maxHearts)].map((_, i) => (
                 <Heart key={i} size={30} className={i < playerHp ? 'text-rose-500 fill-current' : 'text-slate-600 fill-current opacity-30'} />
               ))}
            </div>
@@ -229,12 +272,12 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
            {/* Boss Info & HP */}
            <div className="flex-1 max-w-[280px] ml-auto">
              <div className="flex items-center gap-4 bg-rose-950 px-4 py-3 rounded-2xl border-2 border-rose-800 relative overflow-hidden">
-               <div className="absolute right-0 top-0 bottom-0 bg-red-600 opacity-30" style={{width: `${(bossHp / 15) * 100}%`, transition: 'width 0.4s ease-out'}}></div>
+               <div className="absolute right-0 top-0 bottom-0 bg-red-600 opacity-30" style={{width: `${(bossHp / maxBossHp) * 100}%`, transition: 'width 0.4s ease-out'}}></div>
                <img src={monster.image} style={{filter: monster.filter}} className="w-12 h-12 object-contain z-10" />
                <div className="flex flex-col items-end z-10 font-sans w-full">
-                  <span className="text-xs font-bold text-rose-300 mb-1">{monster.name} - HP {bossHp}/15</span>
+                  <span className="text-xs font-bold text-rose-300 mb-1">{monster.name} - HP {bossHp}/{maxBossHp}</span>
                   <div className="text-sm font-black w-full bg-black/40 rounded-full h-4 overflow-hidden outline outline-1 outline-rose-700">
-                      <div className="bg-rose-500 h-full" style={{width: `${(bossHp / 15) * 100}%`, transition: 'width 0.4s ease-out'}} />
+                      <div className="bg-rose-500 h-full" style={{width: `${(bossHp / maxBossHp) * 100}%`, transition: 'width 0.4s ease-out'}} />
                   </div>
                </div>
              </div>
@@ -302,18 +345,25 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
   }
 
   if (phase === 'victory') {
-    const monster = MONSTER_DATA[bossId!];
+    const monster = MONSTER_DATA[isElite ? shinyIdFor(bossId!) : bossId!];
     return (
       <div className="flex flex-col items-center justify-center min-h-[80vh] p-8 text-center relative border-8 border-yellow-400 bg-yellow-50 rounded-[3rem] m-8 shadow-2xl">
         <div className="text-9xl mb-8 animate-bounce drop-shadow-md">🏆</div>
         <h1 className="text-7xl font-black text-yellow-600 mb-6 drop-shadow-sm font-['Outfit']">討伐成功！</h1>
         <p className="text-3xl text-yellow-800 font-bold mb-8 leading-relaxed">
           你把「<span className="text-rose-600">{monster.name}</span>」打得落花流水！<br/>
-          {bossProgress?.newlyUnlocked
-            ? '五天的努力沒有白費，成功將牠收服到圖鑑囉！'
-            : bossProgress?.owned
-              ? '牠已經在你的圖鑑裡囉！'
-              : `收服進度：${bossProgress?.days ?? 1} / ${bossProgress?.required ?? BOSS_DAYS_REQUIRED} 天，明天再來挑戰！`}
+          {isElite
+            ? (bossProgress?.newlyUnlocked
+                ? '十天的努力沒有白費，閃光版收進圖鑑囉！'
+                : bossProgress?.owned
+                  ? '閃光版已經在你的圖鑑裡囉！'
+                  : `閃光進度：${bossProgress?.days ?? 1} / ${bossProgress?.required ?? ELITE_DAYS_REQUIRED} 天${bossProgress?.firstToday === false ? '（今天已經算過囉，明天再來）' : '，明天再來挑戰！'}`)
+            : bossProgress?.newlyUnlocked
+              ? '五天的努力沒有白費，成功將牠收服到圖鑑囉！'
+              : bossProgress?.owned
+                ? '牠已經在你的圖鑑裡囉！'
+                : `收服進度：${bossProgress?.days ?? 1} / ${bossProgress?.required ?? BOSS_DAYS_REQUIRED} 天，明天再來挑戰！`}
+          {visitBonus && (<><br/><span className="text-amber-600">🎁 今日回訪加碼！多拿 {ELITE_VISIT_BONUS_COINS} 金幣</span></>)}
         </p>
         <div className="relative mb-12">
            <div className="absolute inset-0 bg-yellow-200 blur-3xl rounded-full animate-pulse"></div>
