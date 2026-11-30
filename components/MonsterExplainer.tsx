@@ -3,6 +3,8 @@ import { getUserData } from '../services/gamification';
 import { buildAskAiPrompt, explainSteps, pickExplainerMonster } from '../services/mistakeBook/explainer';
 import { DrillItem } from '../services/mistakeBook/drills/types';
 
+const EXIT_MS = 300;
+
 interface Props {
   item: DrillItem;
   picked: string;
@@ -25,12 +27,21 @@ export const MonsterExplainer: React.FC<Props> = ({ item, picked, onDone }) => {
   const steps = explainSteps(item);
   const [step, setStep] = useState(0);
   const [shown, setShown] = useState(false);
+  const [closing, setClosing] = useState(false);
   const [copy, setCopy] = useState<'idle' | 'ok' | 'fail'>('idle');
 
   useEffect(() => {
     const t = setTimeout(() => setShown(true), 30);
     return () => clearTimeout(t);
   }, []);
+
+  // Slide the monster away and fade the dimming out before handing control back, instead of vanishing in one frame.
+  const finish = () => {
+    if (closing) return;
+    setClosing(true);
+    setShown(false);
+    setTimeout(onDone, EXIT_MS);
+  };
 
   const last = step >= steps.length - 1;
   const cur = steps[step];
@@ -45,9 +56,9 @@ export const MonsterExplainer: React.FC<Props> = ({ item, picked, onDone }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-3 md:p-6" role="dialog" aria-label="怪獸解說">
+    <div className={`fixed inset-0 z-50 flex items-end justify-center p-3 md:p-6 transition-colors duration-300 ${shown ? 'bg-black/40' : 'bg-black/0'}`} role="dialog" aria-label="怪獸解說">
       <div
-        className={`flex items-end gap-2 md:gap-5 w-full max-w-4xl transition-all duration-500 ease-out ${shown ? 'translate-y-0 opacity-100' : 'translate-y-24 opacity-0'}`}
+        className={`flex items-end gap-2 md:gap-5 w-full max-w-4xl transition-all duration-300 ease-out ${shown ? 'translate-y-0 opacity-100' : 'translate-y-24 opacity-0'}`}
       >
         <div className="shrink-0 w-[26vw] max-w-[200px] landscape:max-w-[160px] aspect-square flex items-end justify-center">
           <img src={monster.image} style={{ filter: monster.filter }} className="max-w-full max-h-full object-contain drop-shadow-xl animate-bounce" alt={monster.name} />
@@ -74,7 +85,7 @@ export const MonsterExplainer: React.FC<Props> = ({ item, picked, onDone }) => {
               </button>
             ) : (
               <>
-                <button onClick={onDone} className="bg-green-500 hover:bg-green-600 text-white text-lg md:text-2xl font-black px-5 py-2 rounded-2xl">
+                <button onClick={finish} disabled={closing} className="bg-green-500 hover:bg-green-600 text-white text-lg md:text-2xl font-black px-5 py-2 rounded-2xl">
                   我懂了！
                 </button>
                 {steps.length > 1 && (

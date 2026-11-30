@@ -15,6 +15,7 @@ interface Props {
 type Phase = 'intro' | 'play' | 'done';
 
 const COINS_PER_CORRECT = 10;
+const FADE_MS = 220; // question card fades out, swaps, fades back in
 const SECONDS_PER_QUESTION = 40; // rough pace, only used for the "about N minutes" hint
 
 // 錯題小挑戰：今天排好的 ≤ 10 題，分成每輪 5 題（services/mistakeBook/drillProgress.ts），做完每日複習後接著做。
@@ -29,6 +30,7 @@ export const MistakeDrill: React.FC<Props> = ({ onClose }) => {
   const [phase, setPhase] = useState<Phase>('intro');
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
+  const [leaving, setLeaving] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const correctRef = useRef(0);
   const shownAtRef = useRef(Date.now());
@@ -66,14 +68,24 @@ export const MistakeDrill: React.FC<Props> = ({ onClose }) => {
     setPhase('play');
   };
 
+  // Move on without a jump: the question area fades out, the next question is swapped in while it is invisible,
+  // then it fades back in. Guarded so a double tap can't skip a question.
+  const leavingRef = useRef(false);
   const next = () => {
-    if (idx + 1 < queue.length) {
+    if (leavingRef.current) return;
+    if (idx + 1 >= queue.length) {
+      finish();
+      return;
+    }
+    leavingRef.current = true;
+    setLeaving(true);
+    setTimeout(() => {
       setIdx(idx + 1);
       setPicked(null);
       shownAtRef.current = Date.now();
-    } else {
-      finish();
-    }
+      leavingRef.current = false;
+      setLeaving(false);
+    }, FADE_MS);
   };
 
   const handlePick = (opt: string) => {
@@ -184,10 +196,13 @@ export const MistakeDrill: React.FC<Props> = ({ onClose }) => {
         <span className="text-xs md:text-lg bg-amber-100 text-amber-700 px-3 md:px-5 py-1 md:py-1.5 rounded-full">{kind}</span>
       </div>
 
-      <div className="flex flex-col landscape:flex-row gap-[var(--fit-gap)] w-full items-stretch flex-1 min-h-0">
+      <div
+        className={`flex flex-col landscape:flex-row gap-[var(--fit-gap)] w-full items-stretch flex-1 min-h-0 transition-opacity ease-in-out ${leaving ? 'opacity-0' : 'opacity-100'}`}
+        style={{ transitionDuration: `${FADE_MS}ms` }}
+      >
         {/* Sentence */}
         <div className="flex-1 min-h-0 bg-white rounded-[3rem] shadow-xl border-4 md:border-8 border-amber-300 p-[var(--fit-pad)] flex flex-col items-center justify-center">
-          <div className={`mb-[var(--fit-mb)] flex items-center justify-center shrink-0 transition-all ${answered && !isCorrect ? "w-[calc(var(--fit-monster)*0.4)] h-[calc(var(--fit-monster)*0.4)] portrait:hidden [@media(max-height:760px)]:hidden" : "w-[var(--fit-monster)] h-[var(--fit-monster)]"}`}>
+          <div className={`mb-[var(--fit-mb)] flex items-center justify-center shrink-0 w-[var(--fit-monster)] h-[var(--fit-monster)] transition-transform duration-300 ease-out ${answered && isCorrect ? 'scale-110' : 'scale-100'}`}>
             {monsterImg()}
           </div>
           <FitText as="p" size="var(--fit-sent)" className="font-bold text-slate-800 leading-snug text-center max-w-full">
