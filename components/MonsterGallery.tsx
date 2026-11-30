@@ -4,6 +4,7 @@ import { getUserData, drawGacha, GachaResult, GACHA_COST } from '../services/gam
 import { Coins, Sparkles, Star } from 'lucide-react';
 import { MONSTER_CARDS } from '../services/monsterCards';
 import { MonsterCardModal } from './MonsterCardModal';
+import { filterMonsters, summarize, GalleryFilter } from '../services/galleryFilter';
 
 interface Props {
   onBack: () => void;
@@ -14,9 +15,12 @@ export const MonsterGallery: React.FC<Props> = ({ onBack }) => {
   const [gachaResult, setGachaResult] = useState<GachaResult | null>(null);
   const [isDrawing, setIsDrawing] = useState(false);
   const [cardOpenId, setCardOpenId] = useState<number | null>(null);
+  const [filter, setFilter] = useState<GalleryFilter>('all');
 
   const monsters = Object.values(MONSTER_DATA);
-  const ownedCount = Object.keys(userData.ownedMonsters).length;
+  const ownedIds = new Set(Object.keys(userData.ownedMonsters).map(Number));
+  const summary = summarize(monsters, ownedIds);
+  const shown = filterMonsters(monsters, ownedIds, filter);
 
   const handleDraw = () => {
     if (userData.coins < GACHA_COST || isDrawing) return;
@@ -106,6 +110,9 @@ export const MonsterGallery: React.FC<Props> = ({ onBack }) => {
         }`}>
           {isUnlocked ? monster.name : '???'}
         </div>
+        {!isUnlocked && (
+          <div className="text-sm font-bold text-gray-500 mt-1">{monster.isLegendary ? '🏆 靠挑戰取得' : '🥚 扭蛋可以抽到'}</div>
+        )}
 
         {/* EXP Bar */}
         {isUnlocked && (
@@ -231,15 +238,47 @@ export const MonsterGallery: React.FC<Props> = ({ onBack }) => {
       <div className="flex justify-center items-center gap-8 mb-8 w-full max-w-6xl">
           <div className="bg-white px-8 py-3 rounded-[2rem] shadow-lg border-4 border-yellow-300 inline-block">
             <span className="text-2xl font-bold text-gray-600">圖鑑收集率: </span>
-            <span className="text-4xl font-black text-rose-500 ml-2">{ownedCount}</span>
-            <span className="text-2xl text-rose-300 font-bold ml-1">/ {monsters.length}</span>
+            <span className="text-4xl font-black text-rose-500 ml-2">{summary.owned}</span>
+            <span className="text-2xl text-rose-300 font-bold ml-1">/ {summary.total}</span>
           </div>
+      </div>
+
+      {/* Filter */}
+      <div className="w-full max-w-6xl mb-8 flex flex-col items-center gap-3">
+        <div className="flex flex-wrap justify-center gap-3">
+          {([
+            ['all', '全部', summary.total],
+            ['owned', '✅ 我的怪獸', summary.owned],
+            ['missing', '❓ 還沒有的', summary.missing],
+          ] as [GalleryFilter, string, number][]).map(([key, label, n]) => (
+            <button
+              key={key}
+              onClick={() => setFilter(key)}
+              aria-pressed={filter === key}
+              className={`px-6 py-3 rounded-2xl text-xl font-black border-4 transition active:scale-95 ${
+                filter === key ? 'bg-indigo-500 text-white border-indigo-600 shadow-lg' : 'bg-white text-indigo-700 border-indigo-100 hover:bg-indigo-50'
+              }`}
+            >
+              {label} <span className="opacity-80">({n})</span>
+            </button>
+          ))}
+        </div>
+        <p className="text-lg font-bold text-slate-500 text-center">
+          {summary.missing === 0
+            ? '🎉 全部都收集到了！'
+            : `還差 ${summary.missing} 隻：扭蛋還能抽到 ${summary.missingDrawable} 隻${summary.missingChallenge > 0 ? `，要靠挑戰取得 ${summary.missingChallenge} 隻` : ''}`}
+        </p>
       </div>
 
       {/* Gallery Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 w-full max-w-6xl mb-12">
-        {monsters.map(renderMonster)}
+        {shown.map(renderMonster)}
       </div>
+      {shown.length === 0 && (
+        <p className="text-2xl font-black text-slate-400 text-center mb-12">
+          {filter === 'owned' ? '還沒有怪獸，去抽一顆魔法蛋吧！' : '沒有可以顯示的怪獸'}
+        </p>
+      )}
     </div>
   );
 };
