@@ -9,6 +9,9 @@ import { ELITE_BOSS_HP, ELITE_HEARTS, hasElite, pickEliteQuestions, todaysVisitC
 import { logAnswer, makeWordKey } from '../services/answerLog';
 import { XCircle, ArrowRight, Home, Heart } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import LessonView from './LessonView';
+import { getTopicReviewChapter } from '../services/topicReview';
+import { ChapterLesson } from '../services/topicReview/types';
 
 interface Props {
   onExit: () => void;
@@ -24,7 +27,24 @@ const CATEGORY_LABELS: Record<GrammarCategory, string> = {
   [GrammarCategory.FREQUENCY_ADVERB]: '頻率副詞',
 };
 
+// Boss categories that have a 文法教學 chapter (services/topicReview/data/grammar-*.ts).
+const LESSON_CHAPTER: Partial<Record<GrammarCategory, string>> = {
+  [GrammarCategory.TENSE_PRESENT_SIMPLE]: 'grammar-present-simple',
+  [GrammarCategory.TENSE_PRESENT_CONTINUOUS]: 'grammar-present-continuous',
+};
+
+const speakEnglish = (text: string) => {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+};
+
 const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
+  const [lesson, setLesson] = useState<ChapterLesson | null>(null);
   const [phase, setPhase] = useState<'select' | 'battle' | 'victory' | 'defeat'>('select');
   const [selectedCategory, setSelectedCategory] = useState<GrammarCategory | null>(null);
   const [bossId, setBossId] = useState<number | null>(null);
@@ -180,6 +200,10 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
     }
   };
 
+  if (lesson) {
+    return <LessonView lesson={lesson} speak={speakEnglish} onExit={() => setLesson(null)} onDone={() => setLesson(null)} />;
+  }
+
   if (phase === 'select') {
     return (
       <div className="flex flex-col items-center min-h-[80vh] p-4 text-center relative w-full max-w-5xl mx-auto">
@@ -188,7 +212,7 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
           className="absolute top-4 left-4 bg-slate-200 text-slate-700 text-2xl font-bold py-3 px-6 rounded-2xl shadow-sm"
         >⬅️ 回大廳</button>
         <h1 className="text-5xl font-black text-rose-600 mb-4 mt-8 drop-shadow-md">⚔️ 文法大頭目討伐戰</h1>
-        <p className="text-xl text-slate-500 mb-8 font-bold">選擇你要討伐的魔王，答對 15 題打倒魔王，在 {BOSS_DAYS_REQUIRED} 個不同的日子打贏牠，就能收服回家！<br/>(注意：被打掉 3 顆愛心就輸囉)<br/>收服之後，還有更難的「⭐ 閃光挑戰」：在 {ELITE_DAYS_REQUIRED} 個不同的日子打贏，就能得到閃光版！</p>
+        <p className="text-xl text-slate-500 mb-8 font-bold">選擇你要討伐的魔王，答對 15 題打倒魔王，在 {BOSS_DAYS_REQUIRED} 個不同的日子打贏牠，就能收服回家！<br/>(注意：被打掉 3 顆愛心就輸囉)<br/>不確定規則？點卡片上的「📖 先看教學」。<br/>收服之後，還有更難的「⭐ 閃光挑戰」：在 {ELITE_DAYS_REQUIRED} 個不同的日子打贏，就能得到閃光版！</p>
         
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 w-full mt-4">
           {Object.entries(GRAMMAR_BOSS_MAP).map(([category, mId]) => {
@@ -213,6 +237,12 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
                  <span className={`mt-3 px-3 py-1 rounded-xl font-black text-sm ${owned ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}`}>
                     {owned ? '✅ 已收服' : `收服進度 ${days} / ${BOSS_DAYS_REQUIRED} 天`}
                  </span>
+                 {LESSON_CHAPTER[cat] && getTopicReviewChapter(LESSON_CHAPTER[cat]!)?.lesson && (
+                   <button
+                     onClick={(e) => { e.stopPropagation(); setLesson(getTopicReviewChapter(LESSON_CHAPTER[cat]!)!.lesson!); }}
+                     className="mt-4 w-full rounded-2xl border-4 border-teal-200 bg-teal-50 hover:bg-teal-100 active:scale-95 transition-all px-3 py-2 text-teal-700 font-black text-base"
+                   >📖 先看教學</button>
+                 )}
                  {shiny && (
                    <button
                      disabled={!owned || shinyOwned}

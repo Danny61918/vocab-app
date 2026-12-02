@@ -22,7 +22,7 @@ import { getRoundDrill } from './services/mistakeBook/drillProgress';
 import { applySeedWordMistakes } from './services/mistakeBook/vocabLink';
 import { getStreak, getUserData, GACHA_COST } from './services/gamification';
 import { getActiveExamReviewSets, getWordsForExamSet, getWordsForDayGroup, ExamReviewSet } from './services/examReviewSets';
-import { getVisibleTopicReviewChapters } from './services/topicReview';
+import { getVisibleGrammarChapters, getVisiblePassageChapters } from './services/topicReview';
 import { bootCloudSync } from './services/cloudSync';
 import { GraduationCap, Settings, PieChart, Book, Clock, Play, Trophy, Calendar, RefreshCw, Sparkles, Map, PenTool, Flame, Coins, HelpCircle, Headphones, ChevronLeft, Target } from 'lucide-react';
 
@@ -478,27 +478,23 @@ function App() {
                 );
               })}
 
-              {/* CLIL topic review — a category, not a one-off (one chip per lesson, grows over time) */}
-              <button onClick={() => setCurrentView('TOPIC_REVIEW')} className="relative overflow-hidden w-full bg-gradient-to-br from-teal-500 to-cyan-600 text-white p-6 rounded-[2rem] shadow-xl hover:scale-[1.01] active:scale-95 transition-all text-left border-b-8 border-teal-800">
-                <div className="absolute right-0 bottom-0 opacity-20 transform translate-x-4 translate-y-4"><Book size={100} /></div>
-                <div className="relative z-10">
-                    <div className="flex items-center gap-2 mb-2">
-                        <span className="bg-white/30 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest text-white shadow-inner">📖 課文複習</span>
-                    </div>
-                    <h3 className="text-2xl font-black mb-2 drop-shadow-md">課文複習（CLIL）</h3>
-                    <p className="text-teal-50 text-sm font-bold mb-3">也是大考範圍，每一課的課文都會出現在這裡</p>
-                    <div className="flex flex-wrap gap-2">
-                        {getVisibleTopicReviewChapters().map((c) => (
-                            <span key={c.id} className="bg-white/25 px-3 py-1 rounded-full text-xs font-bold">{c.title}</span>
-                        ))}
-                    </div>
-                </div>
-              </button>
-
               {/* Practice game grid */}
               <div>
                 <h2 className="font-black text-lg text-slate-700 mb-3 px-1">選一個開始練習</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {/* Textbook passages (CLIL) and grammar lessons: one normal-sized tile; the lists live on its own page */}
+                  <button onClick={() => setCurrentView('TOPIC_REVIEW')} className="relative overflow-hidden bg-gradient-to-br from-teal-500 to-cyan-600 text-white p-6 rounded-[2rem] shadow-xl hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-between group border-b-8 border-teal-800">
+                      <div className="absolute right-0 bottom-0 opacity-20 transform translate-x-4 translate-y-4"><Book size={100} /></div>
+                      <div className="flex-1 text-left relative z-10">
+                          <div className="flex items-center gap-2 mb-2">
+                              <span className="bg-white/30 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest text-white shadow-inner">📖 先學再練</span>
+                              {getVisibleGrammarChapters().length > 0 && <span className="bg-rose-500 px-3 py-1 rounded-full text-xs font-black text-white shadow-inner">新：文法教學</span>}
+                          </div>
+                          <h3 className="text-2xl font-black mb-2 drop-shadow-md">課文與文法複習</h3>
+                          <p className="text-teal-50 text-sm font-bold">文法教學 {getVisibleGrammarChapters().length} 個 · 課文 {getVisiblePassageChapters().length} 個</p>
+                      </div>
+                  </button>
+
                   <button onClick={() => setCurrentView('ADVENTURE_MAP')} className="relative overflow-hidden bg-gradient-to-br from-emerald-400 to-teal-600 text-white p-6 rounded-[2rem] shadow-xl hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-between group border-b-8 border-teal-800">
                       <div className="absolute right-0 bottom-0 opacity-20 transform translate-x-4 translate-y-4"><Map size={100} /></div>
                       <div className="flex-1 text-left relative z-10">

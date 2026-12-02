@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { GameMode, GameType, TestResult } from '../types';
 import { saveResult } from '../services/storage';
-import { getVisibleTopicReviewChapters } from '../services/topicReview';
+import { getVisibleGrammarChapters, getVisiblePassageChapters } from '../services/topicReview';
 import { isReviewAnswerCorrect } from '../services/topicReview/answerCheck';
 import { ReviewChapter, ReviewQuestion } from '../services/topicReview/types';
-import { BookOpen, ArrowRight, ArrowLeft, CheckCircle2, XCircle, Droplet, Volume2 } from 'lucide-react';
+import { BookOpen, ArrowRight, ArrowLeft, CheckCircle2, XCircle, Droplet, Volume2, PenLine } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import LetterTiles from './LetterTiles';
 import LessonView from './LessonView';
@@ -95,37 +95,48 @@ const TopicReviewChallenge: React.FC<Props> = ({ onBack }) => {
   };
 
   if (phase === 'SELECT') {
+    const grammar = getVisibleGrammarChapters();
+    const passages = getVisiblePassageChapters();
+    const row = (c: ReviewChapter, tone: 'grammar' | 'passage') => (
+      <button
+        key={c.id}
+        onClick={() => selectChapter(c)}
+        className={`bg-white border-2 rounded-2xl px-4 py-3 shadow-sm transition-all text-left flex items-center gap-3 ${tone === 'grammar' ? 'border-amber-100 hover:border-amber-300 hover:bg-amber-50' : 'border-slate-100 hover:border-teal-300 hover:bg-teal-50'}`}
+      >
+        <div className={`p-2 rounded-xl flex-none ${tone === 'grammar' ? 'bg-amber-100 text-amber-600' : 'bg-teal-100 text-teal-600'}`}>
+          {tone === 'grammar' ? <PenLine size={22} /> : <Droplet size={22} />}
+        </div>
+        <div className="flex-1 min-w-0">
+          <div className="font-black text-base md:text-lg text-slate-800 leading-snug">{c.title}</div>
+          <div className="text-xs text-slate-400 font-bold mt-0.5 truncate">{tone === 'grammar' ? `有教學 · ${c.questions.length} 題練習` : `${c.questions.length} 題 · ${c.sourceRef}`}</div>
+        </div>
+        <ArrowRight size={18} className="text-slate-300 flex-none" />
+      </button>
+    );
     return (
       <div className="max-w-3xl mx-auto p-6 md:p-10 animate-fade-in pb-20">
-        <button onClick={onBack} className="flex items-center gap-2 text-slate-400 font-bold hover:text-slate-600 mb-8">
+        <button onClick={onBack} className="flex items-center gap-2 text-slate-400 font-bold hover:text-slate-600 mb-6">
           <ArrowLeft size={18} /> 返回主選單
         </button>
-        <div className="text-center mb-10">
-          <div className="inline-block p-4 bg-teal-100 rounded-full mb-4">
-            <BookOpen size={40} className="text-teal-600" />
+        <div className="flex items-center gap-3 mb-8">
+          <div className="p-3 bg-teal-100 rounded-2xl"><BookOpen size={28} className="text-teal-600" /></div>
+          <div>
+            <h1 className="text-2xl md:text-3xl font-black text-slate-800">課文與文法複習</h1>
+            <p className="text-sm text-slate-500 font-bold">先看教學，再做練習</p>
           </div>
-          <h1 className="text-3xl md:text-4xl font-black text-slate-800 mb-2">課文複習（CLIL）</h1>
-          <p className="text-slate-500 font-bold">每一課的課文都會出現在這裡，挑一篇開始練習吧</p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4">
-          {getVisibleTopicReviewChapters().map((c) => (
-            <button
-              key={c.id}
-              onClick={() => selectChapter(c)}
-              className="bg-white border-2 border-slate-100 hover:border-teal-300 hover:bg-teal-50 rounded-[2rem] p-6 shadow-md transition-all text-left flex items-center gap-4"
-            >
-              <div className="bg-teal-100 text-teal-600 p-3 rounded-2xl">
-                <Droplet size={28} />
-              </div>
-              <div className="flex-1">
-                <div className="font-black text-xl text-slate-800">{c.title}</div>
-                <div className="text-sm text-slate-400 font-bold mt-1">{c.sourceRef} · {c.questions.length} 題</div>
-              </div>
-              <ArrowRight className="text-slate-300" />
-            </button>
-          ))}
-        </div>
+        {grammar.length > 0 && (
+          <section className="mb-8">
+            <h2 className="font-black text-lg text-amber-700 mb-3 px-1">📘 文法教學 <span className="text-xs text-amber-500 font-bold ml-1">{grammar.length} 個</span></h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{grammar.map((c) => row(c, 'grammar'))}</div>
+          </section>
+        )}
+
+        <section>
+          <h2 className="font-black text-lg text-teal-700 mb-3 px-1">📖 課文複習（CLIL） <span className="text-xs text-teal-500 font-bold ml-1">{passages.length} 個</span></h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{passages.map((c) => row(c, 'passage'))}</div>
+        </section>
       </div>
     );
   }
@@ -145,7 +156,7 @@ const TopicReviewChallenge: React.FC<Props> = ({ onBack }) => {
     return (
       <div className="max-w-3xl mx-auto p-6 md:p-10 animate-fade-in pb-20">
         <button onClick={() => setPhase('SELECT')} className="flex items-center gap-2 text-slate-400 font-bold hover:text-slate-600 mb-8">
-          <ArrowLeft size={18} /> 換一篇
+          <ArrowLeft size={18} /> {chapter.kind === 'grammar' ? '換一個' : '換一篇'}
         </button>
         <h1 className="text-2xl md:text-3xl font-black text-slate-800 mb-1">{chapter.title}</h1>
         <p className="text-sm text-slate-400 font-bold mb-6">{chapter.sourceRef}</p>
@@ -159,7 +170,7 @@ const TopicReviewChallenge: React.FC<Props> = ({ onBack }) => {
             <span className="text-4xl">📖</span>
             <span className="flex-1">
               <span className="block font-black text-xl">先上一堂小課：{chapter.lesson.title}</span>
-              <span className="block text-sm font-bold text-amber-50">看不懂課文也沒關係，一步一步學，大約 {Math.max(5, Math.round(chapter.lesson.steps.length * 1.2))} 分鐘</span>
+              <span className="block text-sm font-bold text-amber-50">{chapter.kind === 'grammar' ? '一步一步學，每一步都有小小的「想一想」，大約' : '看不懂課文也沒關係，一步一步學，大約'} {Math.max(5, Math.round(chapter.lesson.steps.length * 1.2))} 分鐘</span>
             </span>
             <ArrowRight size={24} />
           </button>
@@ -266,10 +277,14 @@ const TopicReviewChallenge: React.FC<Props> = ({ onBack }) => {
               </div>
             )}
 
-            <div className="text-xs font-bold text-slate-400 mb-2">📎 原始例句出處</div>
-            <div className="bg-white border-2 border-slate-100 rounded-[2rem] p-8 shadow-md mb-8">
-              <p className="text-lg text-slate-700 leading-relaxed whitespace-pre-line">{chapter.sourceText}</p>
-            </div>
+            {chapter.kind !== 'grammar' && (
+              <>
+                <div className="text-xs font-bold text-slate-400 mb-2">📎 原始例句出處</div>
+                <div className="bg-white border-2 border-slate-100 rounded-[2rem] p-8 shadow-md mb-8">
+                  <p className="text-lg text-slate-700 leading-relaxed whitespace-pre-line">{chapter.sourceText}</p>
+                </div>
+              </>
+            )}
           </>
         )}
 

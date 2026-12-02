@@ -55,6 +55,7 @@ export interface ReviewNote {
 
 export interface ReviewChapter {
   id: string;
+  kind?: 'passage' | 'grammar'; // 'grammar' = a teaching chapter built from the school's grammar teaching, not a textbook passage (default 'passage')
   title: string;
   sourceRef: string;        // textbook + unit/lesson, for traceability
   sourceText: string;       // the full passage, verbatim (kept for traceability; not always rendered — see factCards)

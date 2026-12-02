@@ -9,6 +9,8 @@ import u3ShouldAdvice from './data/u3-should-advice';
 import u3HealthyLiving from './data/u3-healthy-living';
 import u3PulseHow from './data/u3-pulse-how';
 import u3PulseBpm from './data/u3-pulse-bpm';
+import grammarPresentSimple from './data/grammar-present-simple';
+import grammarPresentContinuous from './data/grammar-present-continuous';
 
 // CLIL ("Content and Language Integrated Learning") reading passages recur
 // roughly once per unit — water-cycle is just the first one. Add a new
@@ -23,6 +25,7 @@ import u3PulseBpm from './data/u3-pulse-bpm';
 export const TOPIC_REVIEW_CHAPTERS: ReviewChapter[] = [
   waterCycle, ukWeather, famousBuildings, confusableConnectorPhrases, possessiveFormsReview,
   u3ConcertStory, u3ShouldAdvice, u3HealthyLiving, u3PulseHow, u3PulseBpm,
+  grammarPresentSimple, grammarPresentContinuous,
 ];
 
 const localYmd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -36,3 +39,8 @@ export function getVisibleTopicReviewChapters(now: Date = new Date()): ReviewCha
 export function getTopicReviewChapter(id: string): ReviewChapter | undefined {
   return TOPIC_REVIEW_CHAPTERS.find((c) => c.id === id);
 }
+
+// Grammar teaching chapters (kind 'grammar') are listed apart from the textbook passages in the lists.
+export const isGrammarChapter = (c: ReviewChapter): boolean => c.kind === 'grammar';
+export const getVisibleGrammarChapters = (now: Date = new Date()): ReviewChapter[] => getVisibleTopicReviewChapters(now).filter(isGrammarChapter);
+export const getVisiblePassageChapters = (now: Date = new Date()): ReviewChapter[] => getVisibleTopicReviewChapters(now).filter((c) => !isGrammarChapter(c));
