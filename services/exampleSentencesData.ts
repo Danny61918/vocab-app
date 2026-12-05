@@ -4435,5 +4435,173 @@ export const EXTRA_SENTENCES: Record<number, string[]> = {
         "The book is divided into ten chapters.",
         "The students were divided into two teams for the game.",
         "The farm is divided into three parts."
+    ],
+    1221: [
+        "My sister is good at drawing animals.",
+        "Tom is not good at math, so he practices every day.",
+        "Are you good at swimming?",
+        "Grandma is good at making dumplings.",
+        "I want to be good at playing the piano."
+    ],
+    1222: [
+        "The topic of my speech is my family.",
+        "Our teacher wrote the topic on the board.",
+        "What is the topic of this story?",
+        "Let's choose a fun topic for our poster.",
+        "Animals are my favorite topic to read about."
+    ],
+    1223: [
+        "We saw an ancient temple in Tainan.",
+        "The museum has many ancient coins.",
+        "Ancient people made fire with stones.",
+        "This ancient tree is over five hundred years old.",
+        "I like reading stories about ancient Egypt."
+    ],
+    1224: [
+        "Can I borrow your calculator?",
+        "Dad uses a calculator to count the money.",
+        "We can't use a calculator in the math test.",
+        "My calculator needs a new battery.",
+        "The calculator is in my pencil case."
+    ],
+    1225: [
+        "There was a terrible storm last night.",
+        "I had a terrible headache this morning.",
+        "The food tasted terrible, so I didn't eat it.",
+        "It was a terrible accident, but nobody was hurt.",
+        "The noise from the street is terrible."
+    ],
+    1226: [
+        "The girl is dressed in a pink dress.",
+        "Santa Claus is dressed in red.",
+        "All the students were dressed in white shirts.",
+        "The bride was dressed in a long white dress.",
+        "My little brother is dressed in his favorite superhero costume."
+    ],
+    1227: [
+        "My piano teacher is very strict.",
+        "Our school has strict rules about phones.",
+        "Mom is strict about bedtime.",
+        "The coach is strict, but we all like him.",
+        "Dad is strict when we do our homework."
+    ],
+    1228: [
+        "He won a silver medal in the swimming race.",
+        "She hung the medal on her wall.",
+        "Every runner got a medal at the end of the race.",
+        "I want to win a gold medal one day.",
+        "The medal is round and shiny."
+    ],
+    1229: [
+        "Our school has Sports Day in November.",
+        "I ran in a relay race on Sports Day.",
+        "My parents came to watch me on Sports Day.",
+        "We practiced every day for Sports Day.",
+        "It rained on Sports Day, so we played inside."
+    ],
+    1230: [
+        "This is a photograph of my grandparents.",
+        "Can you take a photograph of us?",
+        "I keep my favorite photographs in a box.",
+        "There is an old photograph on the wall.",
+        "She showed me photographs of her trip to Japan."
+    ],
+    1231: [
+        "Read the description of the animal and guess its name.",
+        "The police asked for a description of the thief.",
+        "Write a description of your best friend.",
+        "The description on the box says it is for kids.",
+        "Her description of the beach was very beautiful."
+    ],
+    1232: [
+        "The kids are excited about the school trip.",
+        "I am excited about my new bike.",
+        "She is excited about seeing her cousins.",
+        "We are excited about the summer vacation.",
+        "Tom is excited about the soccer game tomorrow."
+    ],
+    1233: [
+        "The beauty of the mountains made us stop and look.",
+        "Everyone talked about the beauty of the flowers.",
+        "I love the beauty of the sea in summer.",
+        "The painting shows the beauty of the forest.",
+        "We took photos of the beauty around the lake."
+    ],
+    1234: [
+        "Let's do our homework together.",
+        "My family eats dinner together every night.",
+        "We sang a song together.",
+        "The two friends went to the zoo together.",
+        "Put the puzzle pieces together."
+    ],
+    1235: [
+        "The school concert is a big event.",
+        "Many people came to the event in the park.",
+        "The race was the last event of the day.",
+        "What events are on the calendar this month?",
+        "The birthday party was a fun event."
+    ],
+    1236: [
+        "Grandpa reads the news every morning.",
+        "Did you hear the news about the typhoon?",
+        "The news says it will rain tomorrow.",
+        "I have good news for you!",
+        "My dad watches the news after dinner."
+    ],
+    1237: [
+        "Please report to your teacher when you are sick.",
+        "The newspaper reported the fire.",
+        "She reports the weather on TV every night.",
+        "We must report the lost wallet to the police.",
+        "The students reported what they saw at the zoo."
+    ],
+    1238: [
+        "I am familiar with this song.",
+        "Are you familiar with this game?",
+        "My cousin is familiar with the streets in Taipei.",
+        "The teacher is familiar with all the students.",
+        "I am not familiar with this new app yet."
+    ],
+    1239: [
+        "I wear my school uniform on Mondays.",
+        "The nurse is wearing a white uniform.",
+        "Police officers wear blue uniforms.",
+        "My uniform is clean and neat.",
+        "Our soccer team has new uniforms."
+    ],
+    1240: [
+        "The projector is on the ceiling of our classroom.",
+        "Please turn on the projector.",
+        "We watched a movie with a projector at home.",
+        "The projector shows pictures on the wall.",
+        "The teacher fixed the projector before class."
+    ],
+    1241: [
+        "When you type some documents on the computer, you normally would use a keyboard.",
+        "I practice the keyboard every evening.",
+        "My keyboard has a broken key.",
+        "She played a happy song on the keyboard.",
+        "Dad bought a new keyboard for his computer."
+    ],
+    1242: [
+        "We have a music lesson every Tuesday.",
+        "I learned a new song in my music lesson.",
+        "She takes a music lesson after school.",
+        "Our music lesson is in the big room.",
+        "Bring your recorder to the music lesson."
+    ],
+    1243: [
+        "Taipei is a modern city with tall buildings.",
+        "Our school has a modern library.",
+        "I like modern music more than old songs.",
+        "Modern phones can take great photos.",
+        "The museum has an old part and a modern part."
+    ],
+    1244: [
+        "Japan is famous for sushi.",
+        "This town is famous for its beaches.",
+        "The singer is famous for her beautiful voice.",
+        "Tainan is famous for its old temples.",
+        "Paris is famous for the Eiffel Tower."
     ]
 };

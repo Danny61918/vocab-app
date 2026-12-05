@@ -1239,7 +1239,31 @@ const serverData: Word[] = [
     { "id": 1217, "date": "2026-12-04", "english": "act", "chinese": "表現", "part_of_speech": "(v.)", "example": "The teacher reminded us to act politely because there are many people in the history museum." },
     { "id": 1218, "date": "2026-12-04", "english": "politely", "chinese": "有禮貌地", "part_of_speech": "(adv.)", "example": "We should ask the waiter politely for a glass of water instead of shouting loudly in the restaurant." },
     { "id": 1219, "date": "2026-12-04", "english": "expensive", "chinese": "昂貴的", "part_of_speech": "(adj.)", "example": "We can't afford such an expensive car right now." },
-    { "id": 1220, "date": "2026-12-04", "english": "be divided into", "chinese": "被分成…", "part_of_speech": "(ph.)", "example": "The pizza is divided into eight pieces because there are eight of us, so everybody can have one." }
+    { "id": 1220, "date": "2026-12-04", "english": "be divided into", "chinese": "被分成…", "part_of_speech": "(ph.)", "example": "The pizza is divided into eight pieces because there are eight of us, so everybody can have one." },
+    { "id": 1221, "date": "2026-12-07", "english": "be good at", "chinese": "擅長於", "part_of_speech": "(ph.)", "example": "Jeromy is very good at sports. He can play basketball, volleyball and tennis very well." },
+    { "id": 1222, "date": "2026-12-07", "english": "topic", "chinese": "主題", "part_of_speech": "(n.)", "example": "Today's topic is \"junk food\". Who loves hamburgers and fried chicken?" },
+    { "id": 1223, "date": "2026-12-07", "english": "ancient", "chinese": "古老的", "part_of_speech": "(adj.)", "example": "People from ancient times didn't have smartphones or computers." },
+    { "id": 1224, "date": "2026-12-07", "english": "calculator", "chinese": "計算機", "part_of_speech": "(n.)", "example": "I use a calculator to check my math homework to make sure it is right." },
+    { "id": 1225, "date": "2026-12-07", "english": "terrible", "chinese": "可怕的", "part_of_speech": "(adj.)", "example": "I saw a terrible movie and had a nightmare last night." },
+    { "id": 1226, "date": "2026-12-07", "english": "be dressed in", "chinese": "穿上衣服", "part_of_speech": "(ph.)", "example": "The handsome prince was dressed in colorful clothes and walked into the big castle." },
+    { "id": 1227, "date": "2026-12-09", "english": "strict", "chinese": "嚴格的", "part_of_speech": "(adj.)", "example": "Sunshine teacher is known for being strict but fair." },
+    { "id": 1228, "date": "2026-12-09", "english": "medal", "chinese": "獎牌", "part_of_speech": "(n.)", "example": "On Sports Day, my sister won a shiny gold medal in the exciting 100-meter race and smiled brightly." },
+    { "id": 1229, "date": "2026-12-09", "english": "Sports Day", "chinese": "運動會", "part_of_speech": "(n.)", "example": "The Sports Day is an important and exciting event for all the students." },
+    { "id": 1230, "date": "2026-12-09", "english": "photograph", "chinese": "照片", "part_of_speech": "(n.)", "example": "My parents took lots of photographs of us when we went camping on holidays." },
+    { "id": 1231, "date": "2026-12-09", "english": "description", "chinese": "描述", "part_of_speech": "(n.)", "example": "Can you give a short description of your favorite toy?" },
+    { "id": 1232, "date": "2026-12-09", "english": "be excited about", "chinese": "興奮的", "part_of_speech": "(ph.)", "example": "A: I am excited about the party on Sunday. B: Me too. I love birthday parties." },
+    { "id": 1233, "date": "2026-12-10", "english": "beauty", "chinese": "美麗；美景", "part_of_speech": "(n.)", "example": "We stopped on the hill to enjoy the beauty of the sunset." },
+    { "id": 1234, "date": "2026-12-10", "english": "together", "chinese": "一起", "part_of_speech": "(adv.)", "example": "On sunny days, the girls walk to school together along the clean street near the park." },
+    { "id": 1235, "date": "2026-12-10", "english": "event", "chinese": "事件", "part_of_speech": "(n.)", "example": "The Sports Day is an important and exciting event for all the students." },
+    { "id": 1236, "date": "2026-12-10", "english": "news", "chinese": "新聞", "part_of_speech": "(n.)", "example": "We watch the news to find out what has been happening in the world." },
+    { "id": 1237, "date": "2026-12-10", "english": "report", "chinese": "報導；報告", "part_of_speech": "(v.)", "example": "The reporter is reporting all the important things that happened today on TV." },
+    { "id": 1238, "date": "2026-12-10", "english": "be familiar with", "chinese": "熟悉", "part_of_speech": "(ph.)", "example": "A: Do you know where the bank is? B: No, I don't. Let's ask someone who is familiar with this part of town." },
+    { "id": 1239, "date": "2026-12-11", "english": "uniform", "chinese": "制服", "part_of_speech": "(n.)", "example": "Students need to wear uniforms to go outing, so the teachers can easily recognize them." },
+    { "id": 1240, "date": "2026-12-11", "english": "projector", "chinese": "投影機", "part_of_speech": "(n.)", "example": "Teacher Grace used a projector to show us an interesting film on a screen. It was about different scenery in the world." },
+    { "id": 1241, "date": "2026-12-11", "english": "keyboard", "chinese": "電子琴；鍵盤", "part_of_speech": "(n.)", "example": "The girl reached out her hands to the keyboard and began to play. Everyone in the audience enjoyed her soft music." },
+    { "id": 1242, "date": "2026-12-11", "english": "music lesson", "chinese": "音樂課", "part_of_speech": "(n.)", "example": "In my music lesson, I played the piano and practiced a new song." },
+    { "id": 1243, "date": "2026-12-11", "english": "modern", "chinese": "現代的", "part_of_speech": "(adj.)", "example": "Does she study classical ballet or modern ballet?" },
+    { "id": 1244, "date": "2026-12-11", "english": "be famous for", "chinese": "因…而出名", "part_of_speech": "(ph.)", "example": "Din Tai Fung is famous for its delicious xiao long bao." }
 ];
 
 export default serverData; 
