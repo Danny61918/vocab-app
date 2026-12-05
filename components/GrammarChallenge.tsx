@@ -7,6 +7,7 @@ import { saveResult } from '../services/storage';
 import { awardCoins, BOSS_WIN_COINS, BOSS_DAYS_REQUIRED, ELITE_DAYS_REQUIRED, ELITE_VISIT_BONUS_COINS, bossDaysWon, getUserData, recordBossWin, recordEliteWin, shinyIdFor } from '../services/gamification';
 import { ELITE_BOSS_HP, ELITE_HEARTS, hasElite, pickEliteQuestions, todaysVisitCategory } from '../services/grammarElite';
 import { logAnswer, makeWordKey } from '../services/answerLog';
+import { recordGrammarAnswer, shortReminder } from '../services/grammarStuck';
 import { XCircle, ArrowRight, Home, Heart } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import LessonView from './LessonView';
@@ -31,6 +32,7 @@ const CATEGORY_LABELS: Record<GrammarCategory, string> = {
 const LESSON_CHAPTER: Partial<Record<GrammarCategory, string>> = {
   [GrammarCategory.TENSE_PRESENT_SIMPLE]: 'grammar-present-simple',
   [GrammarCategory.TENSE_PRESENT_CONTINUOUS]: 'grammar-present-continuous',
+  [GrammarCategory.POSSESSIVE]: 'grammar-possessive',
 };
 
 const speakEnglish = (text: string) => {
@@ -64,6 +66,8 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
   
   const [lastAnswerCorrect, setLastAnswerCorrect] = useState<boolean | null>(null);
   const [showRule, setShowRule] = useState(false);
+  const [stuck, setStuck] = useState(false); // second wrong answer on the same rule: show the full explanation and offer the lesson
+  const [showMore, setShowMore] = useState(false);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
 
   // Session-wide counters for saveResult()/analytics, plus HP mirrors used to
@@ -154,6 +158,8 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
       responseMs: Date.now() - questionShownAtRef.current,
     });
 
+    const isStuck = recordGrammarAnswer(currentQuestion.ruleKey ?? `cat:${currentQuestion.category}`, isCorrect);
+
     if (isCorrect) {
       correctCountRef.current += 1;
       bossHpRef.current -= 1;
@@ -165,6 +171,8 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
       wrongCountRef.current += 1;
       playerHpRef.current -= 1;
       setPlayerHp(playerHpRef.current);
+      setStuck(isStuck);
+      setShowMore(isStuck);
       setShowRule(true);
     }
   };
@@ -172,6 +180,8 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
   const nextQuestion = (wasCorrect: boolean) => {
     setLastAnswerCorrect(null);
     setShowRule(false);
+    setStuck(false);
+    setShowMore(false);
     setSelectedAnswer(null);
     setCurrentQIndex(prev => prev + 1);
     questionShownAtRef.current = Date.now();
@@ -358,12 +368,27 @@ const GrammarChallenge: React.FC<Props> = ({ onExit }) => {
         {showRule && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/70 backdrop-blur-md p-4 touch-none">
              <div className="bg-white rounded-[3rem] p-8 max-w-2xl w-full text-center shadow-2xl animate-fade-in border-8 border-red-500">
-                <div className="text-8xl mb-6 mt-4">💔</div>
-                <h3 className="text-4xl font-black text-slate-800 mb-6">不小心被魔王攻擊了！</h3>
-                <div className="bg-red-50 text-red-700 p-8 rounded-[2rem] font-black text-2xl text-left border-4 border-red-200 mb-10 shadow-inner">
-                   {currentQuestion.ruleReminder}
-                </div>
-                <button 
+                <div className="text-8xl mb-4 mt-2">{stuck ? '🤔' : '💔'}</div>
+                <h3 className="text-4xl font-black text-slate-800 mb-4">{stuck ? '這個規則先停一下，一起看看' : '不小心被魔王攻擊了！'}</h3>
+                <p className="text-3xl font-black text-emerald-600 mb-4">正確答案：{currentQuestion.correctAnswer}</p>
+                {(() => {
+                  const { short, hasMore } = shortReminder(currentQuestion.ruleReminder);
+                  return (
+                    <div className="bg-red-50 text-red-700 p-6 rounded-[2rem] font-black text-2xl text-left border-4 border-red-200 mb-6 shadow-inner">
+                      {showMore ? currentQuestion.ruleReminder : short}
+                      {hasMore && !showMore && (
+                        <button onClick={() => setShowMore(true)} className="block mt-3 text-lg text-red-400 underline">多說一點</button>
+                      )}
+                    </div>
+                  );
+                })()}
+                {stuck && selectedCategory !== null && LESSON_CHAPTER[selectedCategory] && getTopicReviewChapter(LESSON_CHAPTER[selectedCategory]!)?.lesson && (
+                  <button
+                    onClick={() => setLesson(getTopicReviewChapter(LESSON_CHAPTER[selectedCategory]!)!.lesson!)}
+                    className="w-full mb-4 bg-amber-400 hover:bg-amber-500 text-slate-900 text-2xl font-black py-4 rounded-[2rem] border-b-8 border-amber-600"
+                  >📖 去看教學（看完回來繼續）</button>
+                )}
+                <button
                    onClick={() => nextQuestion(false)}
                    className="w-full bg-slate-800 hover:bg-slate-700 text-white text-3xl font-black py-6 rounded-[2rem] shadow-xl border-b-8 border-slate-900 flex items-center justify-center gap-4"
                 >繼續戰鬥 <ArrowRight size={32} /></button>

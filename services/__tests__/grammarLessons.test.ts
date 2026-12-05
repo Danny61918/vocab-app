@@ -5,8 +5,8 @@ const GRAMMAR = TOPIC_REVIEW_CHAPTERS.filter((c) => c.kind === 'grammar');
 const CJK = /[㐀-鿿]/;
 
 describe('grammar teaching chapters', () => {
-  it('are the present simple and present continuous lessons, listed apart from the passages', () => {
-    expect(GRAMMAR.map((c) => c.id)).toEqual(['grammar-present-simple', 'grammar-present-continuous']);
+  it('are the present simple, present continuous and possessive lessons, listed apart from the passages', () => {
+    expect(GRAMMAR.map((c) => c.id)).toEqual(['grammar-present-simple', 'grammar-present-continuous', 'grammar-possessive']);
     expect(getVisibleGrammarChapters().map((c) => c.id)).toEqual(GRAMMAR.map((c) => c.id));
     expect(getVisiblePassageChapters().some((c) => c.kind === 'grammar')).toBe(false);
     expect(getVisibleGrammarChapters().length + getVisiblePassageChapters().length).toBe(getVisibleTopicReviewChapters().length);

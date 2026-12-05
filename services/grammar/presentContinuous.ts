@@ -26,7 +26,7 @@ export const PRESENT_CONTINUOUS_QUESTIONS: GrammarQuestion[] = [
     sentenceContext: "I ___ (read) a book now.",
     options: ["is reading", "reading", "am reading"],
     correctAnswer: "am reading",
-    ruleReminder: "now 表示現在正在做。主詞 I 永遠搭配 am：I am reading.（不能只寫 reading）"
+    ruleReminder: "now 是正在做。I 要配 am（I am reading），不能只寫 reading。"
   },
   {
     id: "present_cont_10",
@@ -148,7 +148,7 @@ export const PRESENT_CONTINUOUS_QUESTIONS: GrammarQuestion[] = [
     sentenceContext: "The kids are ___ (sit) on the floor.",
     options: ["siting", "sitting"],
     correctAnswer: "sitting",
-    ruleReminder: "sit 是「子音+母音+子音」(CVC) 短字，要重複最後一個字母再加 ing：sit → sitting。"
+    ruleReminder: "sit 要多寫一個 t 再加 ing（sitting）。跟 run→running 一樣。"
   },
   {
     id: "present_cont_25",

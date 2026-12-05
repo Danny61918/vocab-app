@@ -11,6 +11,7 @@ import u3PulseHow from './data/u3-pulse-how';
 import u3PulseBpm from './data/u3-pulse-bpm';
 import grammarPresentSimple from './data/grammar-present-simple';
 import grammarPresentContinuous from './data/grammar-present-continuous';
+import grammarPossessive from './data/grammar-possessive';
 
 // CLIL ("Content and Language Integrated Learning") reading passages recur
 // roughly once per unit — water-cycle is just the first one. Add a new
@@ -25,7 +26,7 @@ import grammarPresentContinuous from './data/grammar-present-continuous';
 export const TOPIC_REVIEW_CHAPTERS: ReviewChapter[] = [
   waterCycle, ukWeather, famousBuildings, confusableConnectorPhrases, possessiveFormsReview,
   u3ConcertStory, u3ShouldAdvice, u3HealthyLiving, u3PulseHow, u3PulseBpm,
-  grammarPresentSimple, grammarPresentContinuous,
+  grammarPresentSimple, grammarPresentContinuous, grammarPossessive,
 ];
 
 const localYmd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

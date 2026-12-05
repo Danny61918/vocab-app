@@ -40,7 +40,7 @@ const items: DrillItem[] = [
     stem: "Choose the WRONG answer. ___", answer: "Tony and Peter are brothers. Their's father is a doctor.",
     distractors: [{ text: "My sister and I have a nice room. This room is ours." }, { text: "The dog has a long tail." }],
     difficulty: 2, variation: ['context'],
-    explanation: "這題是要找出「錯誤的」那句。(b) 的 ours 用法完全正確，她選錯了。真正錯誤的是 (a)：Their's father is a doctor 裡的 Their's 根本不是一個字——father 後面接著名詞，所有格形容詞只能寫 Their（他們的），不能加撇號變成 Their's。（這個 their/theirs 的規則已經在錯題本裡累計錯了 7 次（C2、C5、C7、C9、B1、B1-15、這題），是目前最頑固的文法點，強烈建議优先安排一次集中練習。）",
+    explanation: "Their's 不是字。後面有東西時，要寫 Their（不加 '）。其他句子是對的。",
   },
   {
     id: "retest.2026-09-08_1a37aoj#v0", seedMistakeId: "2026-09-08_1a37aoj", skillIds: ["G.POSS.their_its"], kind: 'mc',
@@ -61,7 +61,7 @@ const items: DrillItem[] = [
     stem: "Choose the correct sentence. ___", answer: "Where is the exit of the airplane?",
     distractors: [{ text: "My friend and I are students. Those dictionaries are our." }, { text: "Whose camera is this? Lucas." }, { text: "Whose radio is this? It's my friends." }],
     difficulty: 2, variation: ['context'],
-    explanation: "(a) 文法完整正確。(b)「Those dictionaries are our.」錯在 our 後面沒有名詞卻用了形容詞形式，應該要用代名詞 ours。(c)「Whose camera is this? Lucas.」只回答了名字，不是完整句子，應該要說 It's Lucas's。(d)「Whose radio is this? It's my friends.」my friends 缺了所有格撇號，應該是 my friend's。（這題可以跟 B2 所有格形容詞/代名詞的規則一起複習：our 後面沒有名詞時要用 ours。）",
+    explanation: "其他三句各有一個錯：our 要改成 ours、只回答名字不完整、my friends 少了 '。",
   },
   {
     id: "retest.2026-09-24_s3b5vm#v0", seedMistakeId: "2026-09-24_s3b5vm", skillIds: ["G.POSS.their_its"], kind: 'mc',
@@ -124,14 +124,14 @@ const items: DrillItem[] = [
     stem: "Which of the following is CORRECT? ___", answer: "I don't get any bread. I need to get some.",
     distractors: [{ text: "Whose cheese are they?" }, { text: "Is Peter bring some drinks?" }, { text: "The boys are diging in the garden at the moment." }],
     difficulty: 2, variation: ['context'],
-    explanation: "孩子選了 (d)，但 dig 變成進行式時必須重複字尾 g，變成 'digging'。(c) 的文法完全正確。這顯示孩子看選項時沒有看得很細緻。（列出 run, swim, sit, dig 這四個動詞，讓孩子當場在旁邊寫下它們的 -ing 形式，練習「短母音＋子音」要重複字尾的規則。）",
+    explanation: "這句 any 和 some 用對了。其他句子有錯，像 diging 要寫 digging。",
   },
   {
     id: "retest.2026-10-13_1oi79uq#v0", seedMistakeId: "2026-10-13_1oi79uq", skillIds: ["G.POSS.their_its"], kind: 'mc',
     stem: "Choose the CORRECT question. ___", answer: "Where is the front door of the house?",
     distractors: [{ text: "Whose the little boy over there?" }, { text: "Are there any honey in the jar?" }, { text: "Is the geese swimming in the pond?" }],
     difficulty: 2, variation: ['context'],
-    explanation: "孩子選了 (a)，但「那邊那個小男孩是『誰』」應該用 Who's (= Who is)。Whose 是「誰的」。正確選項是 (d)。另外 (b) honey 不可數要用 Is；(c) geese 是複數要用 Are。（請孩子分別用 Who is (Who's) 和 Whose 造一個問句，例如：Who is that? / Whose pen is this? 釐清兩者差異。）",
+    explanation: "這句是對的。其他問句有錯：問「是誰」要用 Who's，不是 Whose。",
   },
   {
     id: "retest.2026-10-13_1y7t5we#v0", seedMistakeId: "2026-10-13_1y7t5we", skillIds: ["G.PROG.present_continuous"], kind: 'mc',
@@ -201,7 +201,7 @@ const items: DrillItem[] = [
     stem: "Which of the following is WRONG? ___", answer: "They are Jill and Bruce. Theirs eyes are big and brown.",
     distractors: [{ text: "Wendy isn't playing the piano. She's sleeping in her room." }, { text: "The men's watches are gone." }, { text: "Are there any strawberries in your kitchen?" }],
     difficulty: 2, variation: ['context'],
-    explanation: "錯的句子是 (d)：eyes 後面有名詞，所以前面要用所有格形容詞 Their（他們的），不能用代名詞 Theirs。這題雖然是「挑出錯句」，但考的概念跟這份作業 C 部分的 our/ours、their/theirs 完全一樣。（這題可以直接跟 C 部分的所有格形容詞/代名詞練習合併一起複習，是同一個概念的不同考法。）",
+    explanation: "Theirs eyes 是錯的。eyes 前面有東西，要用 Their，不是 Theirs。",
   },
   {
     id: "retest.2026-10-25_10u86vg#v0", seedMistakeId: "2026-10-25_10u86vg", skillIds: ["V.PHRASE"], kind: 'mc',

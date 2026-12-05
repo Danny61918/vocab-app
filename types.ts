@@ -83,6 +83,7 @@ export interface GrammarQuestion {
   options: string[];
   correctAnswer: string;
   ruleReminder: string;
+  ruleKey?: string; // which rule the question practises (mistake-book skill id); used to spot a child who is stuck on one rule
 }
 
 export interface StreakData {

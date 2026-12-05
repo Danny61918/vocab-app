@@ -127,7 +127,7 @@ const BASE_QUESTIONS: GrammarQuestion[] = [
     sentenceContext: "Annie ___ (do) her homework every day.",
     options: ["do", "does", "doing", "is doing"],
     correctAnswer: "does",
-    ruleReminder: "every day 代表重複發生或習慣，使用現在簡單式。第三人稱單數 do 的字尾為 o，需加 es (does)。"
+    ruleReminder: "every day 是每天的習慣。Annie 是一個人，do 要變成 does（Annie does）。"
   },
   {
     id: "tense_simple_2",
@@ -135,7 +135,7 @@ const BASE_QUESTIONS: GrammarQuestion[] = [
     sentenceContext: "He usually ___ (cry) when he watches sad movies.",
     options: ["cry", "crys", "cries", "is crying"],
     correctAnswer: "cries",
-    ruleReminder: "usually 代表常態，使用現在簡單式。cry 字尾為子音加 y，需去 y 加 ies (cries)。"
+    ruleReminder: "He 是一個人要加 s。cry 的 y 前面不是 a/e/i/o/u，要改成 ies（cries）。"
   },
   {
     id: "tense_simple_3",
@@ -143,7 +143,7 @@ const BASE_QUESTIONS: GrammarQuestion[] = [
     sentenceContext: "My dog never ___ (watch) TV.",
     options: ["watch", "watches", "is watching", "watching"],
     correctAnswer: "watches",
-    ruleReminder: "never 代表習慣頻率，使用現在簡單式。watch 字尾為 ch，單數主詞需加 es (watches)。"
+    ruleReminder: "My dog 是一隻，要加 s。watch 最後是 ch，要加 es（watches）。"
   },
   {
     id: "tense_simple_4",
@@ -151,7 +151,7 @@ const BASE_QUESTIONS: GrammarQuestion[] = [
     sentenceContext: "___ he run at the weekend?",
     options: ["Do", "Does", "Is", "Are"],
     correctAnswer: "Does",
-    ruleReminder: "現在簡單式的疑問句，主詞為第三人稱單數 He/She/It 時，助動詞使用 Does。"
+    ruleReminder: "問 he / she / it 一個人時，問句用 Does 開頭（Does he run?）。"
   },
   {
     id: "tense_simple_5",
@@ -171,7 +171,7 @@ const BASE_QUESTIONS: GrammarQuestion[] = [
     sentenceContext: "Look! The dog ___ (run).",
     options: ["run", "runs", "is running", "running"],
     correctAnswer: "is running",
-    ruleReminder: "句子中有 Look! 或 now，代表正在發生，使用現在進行式。單字 run 為 CVC (子母子) 結尾，需重複字尾 (is running)。"
+    ruleReminder: "看到 Look! 表示正在發生，用 is + ing。run 要多寫一個 n（is running）。"
   },
   {
     id: "tense_cont_2",
@@ -195,7 +195,7 @@ const BASE_QUESTIONS: GrammarQuestion[] = [
     sentenceContext: "They ___ (swim) in the pool right now.",
     options: ["swim", "swims", "are swimming", "are swiming"],
     correctAnswer: "are swimming",
-    ruleReminder: "主詞 They 搭配 are，並且 swim (CVC 結尾) 須重複字尾 m + ing (are swimming)。"
+    ruleReminder: "They 正在做，用 are + ing。swim 要多寫一個 m（are swimming）。"
   },
   {
     id: "tense_cont_5",
@@ -203,7 +203,7 @@ const BASE_QUESTIONS: GrammarQuestion[] = [
     sentenceContext: "She isn't ___ (dance), she is resting today.",
     options: ["dance", "dances", "dancing", "danceing"],
     correctAnswer: "dancing",
-    ruleReminder: "today 常搭配進行式。dance 字尾有 e，去掉 e 加 ing (dancing)。"
+    ruleReminder: "dance 最後的 e 不發音，先去掉 e 再加 ing（dancing）。"
   },
   {
     id: "tense_cont_6",
@@ -223,7 +223,7 @@ const BASE_QUESTIONS: GrammarQuestion[] = [
     sentenceContext: "This is Tom. ___ bag is red.",
     options: ["He", "His", "Him"],
     correctAnswer: "His",
-    ruleReminder: "Possessive Adjective 後面要接名詞 (bag)，He 的所有格形容詞是 His。"
+    ruleReminder: "後面有 bag，要用「他的」His（His bag）。He 只是「他」。"
   },
   {
     id: "possessive_2",
@@ -239,7 +239,7 @@ const BASE_QUESTIONS: GrammarQuestion[] = [
     sentenceContext: "We have a new puppy. ___ name is Max.",
     options: ["It's", "Its", "It"],
     correctAnswer: "Its",
-    ruleReminder: "Its (無撇號) 是所有格形容詞，表示「牠的」；It's (有撇號) 則是 It is 的縮寫，兩者意思完全不同。"
+    ruleReminder: "Its 是「它的」，後面接 name（Its name）。It's 是 it is，意思不一樣。"
   },
   {
     id: "possessive_4",
@@ -339,7 +339,7 @@ const BASE_QUESTIONS: GrammarQuestion[] = [
     sentenceContext: "There are ___ oranges on the table.",
     options: ["some", "any"],
     correctAnswer: "some",
-    ruleReminder: "肯定句 (affirmative) 用 some，不管後面是可數還是不可數名詞。"
+    ruleReminder: "一般的句子用 some（There are some oranges）。問句和有 not 的句子才用 any。"
   },
   {
     id: "there_be_8",

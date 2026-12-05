@@ -8,13 +8,13 @@ export const PRESENT_SIMPLE_QUESTIONS: GrammarQuestion[] = [
     id: "present_simple_6", category: C,
     sentenceContext: "My sister ___ (go) to school by bus.",
     options: ["go", "goes"], correctAnswer: "goes",
-    ruleReminder: "主詞是 he/she/it 或一個人時，動詞要加 s。go 字尾是 o，要加 es (goes, does)。"
+    ruleReminder: "My sister 是一個人，動詞要加 s。go 要加 es（goes）。"
   },
   {
     id: "present_simple_7", category: C,
     sentenceContext: "Tom ___ (brush) his teeth after breakfast.",
     options: ["brushes", "brush", "brushs"], correctAnswer: "brushes",
-    ruleReminder: "字尾是 sh、ch、s、x、o 的動詞，第三人稱單數加 es (brushes, watches, fixes)。"
+    ruleReminder: "brush 最後是 sh，要加 es，不是只加 s（brushes）。"
   },
   {
     id: "present_simple_8", category: C,
@@ -116,7 +116,7 @@ export const PRESENT_SIMPLE_QUESTIONS: GrammarQuestion[] = [
     id: "present_simple_44", category: C,
     sentenceContext: "My little brother ___ (play) with his toy cars every day.",
     options: ["play", "plays", "plaies"], correctAnswer: "plays",
-    ruleReminder: "母音 + y 結尾 (ay, ey, oy) 直接加 s → plays, says。只有子音 + y 才改 ies。"
+    ruleReminder: "play 的 y 前面是 a，直接加 s（plays）。不用改成 ies。"
   },
   {
     id: "present_simple_45", category: C,
@@ -152,7 +152,7 @@ export const PRESENT_SIMPLE_QUESTIONS: GrammarQuestion[] = [
     id: "present_simple_54", category: C,
     sentenceContext: "Grandma always ___ (tell) me stories at bedtime.",
     options: ["tell", "tells", "telling"], correctAnswer: "tells",
-    ruleReminder: "always 是頻率副詞，代表習慣。主詞 Grandma 是單數 → tells。"
+    ruleReminder: "always 說的是習慣。Grandma 是一個人，tell 要加 s（tells）。"
   },
 
   // ---------- do / does 問句與否定 ----------
@@ -178,7 +178,7 @@ export const PRESENT_SIMPLE_QUESTIONS: GrammarQuestion[] = [
     id: "present_simple_14", category: C,
     sentenceContext: "My cat ___ like water.",
     options: ["don't", "doesn't"], correctAnswer: "doesn't",
-    ruleReminder: "否定句主詞是 he/she/it (my cat) 時用 doesn't + 原形動詞。"
+    ruleReminder: "My cat 是一隻，說「不」要用 doesn't（doesn't like）。"
   },
   {
     id: "present_simple_15", category: C,
@@ -226,7 +226,7 @@ export const PRESENT_SIMPLE_QUESTIONS: GrammarQuestion[] = [
     id: "present_simple_49", category: C,
     sentenceContext: "___ they live near the park?",
     options: ["Does", "Are", "Do"], correctAnswer: "Do",
-    ruleReminder: "主詞 they 是複數，問句用 Do + 原形動詞 (Do they live...?)。"
+    ruleReminder: "they 是很多人，問句用 Do 開頭（Do they live...?）。"
   },
 
   // ---------- 簡答 ----------
@@ -266,13 +266,13 @@ export const PRESENT_SIMPLE_QUESTIONS: GrammarQuestion[] = [
     id: "present_simple_25", category: C,
     sentenceContext: "She ___ to bed at nine.",
     options: ["always goes", "goes always"], correctAnswer: "always goes",
-    ruleReminder: "頻率副詞 (always, usually, never) 放在一般動詞前面 (例: She always goes...)。"
+    ruleReminder: "always、never 這些字要放在動詞前面（She always goes）。"
   },
   {
     id: "present_simple_26", category: C,
     sentenceContext: "Tim ___ late for class.",
     options: ["never is", "is never"], correctAnswer: "is never",
-    ruleReminder: "頻率副詞放在 be 動詞 (am/is/are) 後面 (例: He is never late.)。"
+    ruleReminder: "always、never 這些字放在 is / am / are 後面（is never late）。"
   },
   {
     id: "present_simple_27", category: C,

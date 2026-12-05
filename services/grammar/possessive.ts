@@ -8,7 +8,7 @@ export const POSSESSIVE_QUESTIONS: GrammarQuestion[] = [
     sentenceContext: "Lily has a cat. ___ cat is white.",
     options: ["She", "Her", "Hers"],
     correctAnswer: "Her",
-    ruleReminder: "後面接名詞 (cat) 要用所有格形容詞。she → her，例如 her cat、her book。"
+    ruleReminder: "後面有 cat，要用「她的」Her（Her cat）。She 只是「她」。"
   },
   {
     id: "possessive_10",
@@ -366,7 +366,7 @@ export const POSSESSIVE_QUESTIONS: GrammarQuestion[] = [
     sentenceContext: "Jack is a friend of ___.",
     options: ["my", "me", "mine"],
     correctAnswer: "mine",
-    ruleReminder: "a friend of + 所有格代名詞：a friend of mine / yours / his / hers。"
+    ruleReminder: "a friend of 後面用 mine（a friend of mine = 我的一個朋友）。"
   },
   {
     id: "possessive_53",
@@ -382,6 +382,6 @@ export const POSSESSIVE_QUESTIONS: GrammarQuestion[] = [
     sentenceContext: "Are Sue and Ken friends of ___? Yes, they're our friends.",
     options: ["our", "ours", "us"],
     correctAnswer: "ours",
-    ruleReminder: "friends of + 所有格代名詞：friends of ours (= our friends)。"
+    ruleReminder: "friends of 後面用 ours（friends of ours）。our 後面一定要接東西。"
   },
 ];

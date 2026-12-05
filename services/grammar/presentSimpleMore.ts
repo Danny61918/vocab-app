@@ -77,25 +77,25 @@ export const PRESENT_SIMPLE_MORE_QUESTIONS: GrammarQuestion[] = [
     id: "present_simple_m12", category: C,
     sentenceContext: "My grandfather never ___ (eat) spicy food.",
     options: ["eats", "eat"], correctAnswer: "eats",
-    ruleReminder: "never、always、often 只是頻率副詞，不會改變動詞：he／she／it 的肯定句，動詞還是要加 s／es。",
+    ruleReminder: "always、never 不會改變動詞。he / she / 一個人，動詞還是要加 s。",
   },
   {
     id: "present_simple_m13", category: C,
     sentenceContext: "Lucy never ___ (forget) her homework.",
     options: ["forgets", "forget"], correctAnswer: "forgets",
-    ruleReminder: "never、always、often 只是頻率副詞，不會改變動詞：he／she／it 的肯定句，動詞還是要加 s／es。",
+    ruleReminder: "always、never 不會改變動詞。he / she / 一個人，動詞還是要加 s。",
   },
   {
     id: "present_simple_m14", category: C,
     sentenceContext: "The boy always ___ (say) thank you.",
     options: ["says", "say"], correctAnswer: "says",
-    ruleReminder: "never、always、often 只是頻率副詞，不會改變動詞：he／she／it 的肯定句，動詞還是要加 s／es。",
+    ruleReminder: "always、never 不會改變動詞。he / she / 一個人，動詞還是要加 s。",
   },
   {
     id: "present_simple_m15", category: C,
     sentenceContext: "Mia seldom ___ (miss) the bus.",
     options: ["misses", "miss", "missing"], correctAnswer: "misses",
-    ruleReminder: "never、always、often 只是頻率副詞，不會改變動詞：he／she／it 的肯定句，動詞還是要加 s／es。",
+    ruleReminder: "always、never 不會改變動詞。he / she / 一個人，動詞還是要加 s。",
   },
   {
     id: "present_simple_m16", category: C,
@@ -185,7 +185,7 @@ export const PRESENT_SIMPLE_MORE_QUESTIONS: GrammarQuestion[] = [
     id: "present_simple_m30", category: C,
     sentenceContext: "My mom ___ (do) yoga every morning.",
     options: ["does", "do"], correctAnswer: "does",
-    ruleReminder: "do 遇到 he／she／it 或單數主詞，要變成 does（字尾 o 加 es）。",
+    ruleReminder: "My mom 是一個人，do 要變成 does（does yoga）。",
   },
   {
     id: "present_simple_m31", category: C,

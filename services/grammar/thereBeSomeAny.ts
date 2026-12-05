@@ -19,7 +19,7 @@ export const THERE_BE_SOME_ANY_QUESTIONS: GrammarQuestion[] = [
     id: "there_be_11", category: C,
     sentenceContext: "There ___ some water in the glass.",
     options: ["are", "is"], correctAnswer: "is",
-    ruleReminder: "water 不可數，當單數看，用 There is。例：There is some milk."
+    ruleReminder: "water 不能一個一個數，用 There is（There is some water）。"
   },
   {
     id: "there_be_12", category: C,
@@ -85,7 +85,7 @@ export const THERE_BE_SOME_ANY_QUESTIONS: GrammarQuestion[] = [
     id: "there_be_22", category: C,
     sentenceContext: "Is there any bread on the plate? Yes, there ___.",
     options: ["are", "is"], correctAnswer: "is",
-    ruleReminder: "bread 不可數，用 Is there 問，回答 Yes, there is."
+    ruleReminder: "bread 不能一個一個數，回答用 Yes, there is."
   },
   {
     id: "there_be_23", category: C,
@@ -169,7 +169,7 @@ export const THERE_BE_SOME_ANY_QUESTIONS: GrammarQuestion[] = [
     id: "there_be_36", category: C,
     sentenceContext: "___ some soup on the stove.",
     options: ["There are", "There's"], correctAnswer: "There's",
-    ruleReminder: "soup 不可數，用 There's (= There is) some soup。"
+    ruleReminder: "soup 不能一個一個數，用 There's（There's some soup）。"
   },
   {
     id: "there_be_37", category: C,

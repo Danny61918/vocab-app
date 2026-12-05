@@ -33,6 +33,7 @@ const toQuestion = (d: DrillItem, category: GrammarCategory): GrammarQuestion =>
   options: [d.answer, ...d.distractors.map((o) => o.text)],
   correctAnswer: d.answer,
   ruleReminder: d.kidExplain ? `${d.kidExplain.why} ${d.kidExplain.how}` : d.explanation,
+  ruleKey: d.skillIds[0],
 });
 
 // Prefer the harder items; if a category has too few of them, use all of its items.
