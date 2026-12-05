@@ -55,6 +55,22 @@ const chapter: ReviewChapter = {
     intro: '上完這堂課，你會知道什麼時候用現在簡單式、動詞什麼時候要加 s、does 後面要怎麼寫。',
     steps: [
       {
+        id: 'ps-0',
+        title: '做題前：先圈主詞、再圈線索字',
+        zh: '老師的方法：做題前，先在題目上做記號。\n1. 圈主詞，旁邊寫 he / she / it / they / we（My sister → she）。\n2. 圈時間線索字：every day、usually、always → 習慣。\n3. 再決定動詞：she、he、it 加上「習慣」→ 動詞加 s。',
+        lines: [
+          { en: 'My sister usually eats breakfast at home.', zh: '圈 My sister → 寫 she；圈 usually → 習慣，所以 eats。' },
+          { en: 'The dog is hungry, so it eats its food quickly.', zh: 'it 是一隻狗 → eats 要加 s。' },
+        ],
+        tryIt: '拿一張考卷，找三題，先圈主詞、寫 he / she / it / they，再作答。',
+        check: {
+          prompt: '(The dog) ___ its food quickly every day.',
+          options: ['eat', 'eats'],
+          answer: 'eats',
+          hintZh: 'The dog → it，every day → 習慣，所以動詞加 s：eats。',
+        },
+      },
+      {
         id: 'ps-1',
         title: '什麼時候用？習慣！',
         zh: '「每天都會做」「常常這樣」的事，用現在簡單式。\n看到 every day（每天）、every morning（每天早上）、on Sundays（每個星期天）這些字，就想到「習慣」。',

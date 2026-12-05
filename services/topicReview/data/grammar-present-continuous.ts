@@ -56,6 +56,22 @@ const chapter: ReviewChapter = {
     intro: '上完這堂課，你會知道什麼時候用現在進行式、be 動詞怎麼配、-ing 怎麼拼。',
     steps: [
       {
+        id: 'pc-0',
+        title: '做題前：先圈主詞、再圈線索字',
+        zh: '老師的方法：做題前，先在題目上做記號。\n1. 圈主詞，旁邊寫 I / he / she / it / they / we（The cats → they）。\n2. 圈時間線索字：now、at the moment、at present、Look!、Listen! → 正在發生。\n3. 再決定 be 動詞：they → are，he / she / it → is，I → am，後面接 V-ing。',
+        lines: [
+          { en: 'Look! The cats are chasing a mouse.', zh: '圈 The cats → 寫 they；圈 Look! → 正在發生，所以 are chasing。' },
+          { en: 'My brothers are singing next door at present.', zh: '圈 My brothers → they；圈 at present → are singing。' },
+        ],
+        tryIt: '拿一張考卷，找三題，先圈主詞和線索字，再作答。',
+        check: {
+          prompt: 'Look! (The cats) ___ a mouse.',
+          options: ['are chasing', 'is chasing', 'chase'],
+          answer: 'are chasing',
+          hintZh: 'The cats → they；Look! → 正在發生，所以用 are + ing：are chasing。',
+        },
+      },
+      {
         id: 'pc-1',
         title: '正在發生！看線索字',
         zh: '「現在這一刻正在做」的事，用現在進行式。\n老師的線索字順序：now / right now → at the moment → at present → Look! / Listen! / Watch out!\n看到這些字，就想到「正在發生」。',
