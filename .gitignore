@@ -29,3 +29,6 @@ dist-ssr
 
 # Monster generation intermediates (pre-cutout raw renders)
 scripts/monster_raw/
+# Firebase
+.firebase/
+firebase-debug.log

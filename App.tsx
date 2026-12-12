@@ -18,19 +18,20 @@ import PracticeView from './components/PracticeView';
 import TopicReviewChallenge from './components/TopicReviewChallenge';
 import MistakeBookView from './components/MistakeBookView';
 import MistakeDrill from './components/MistakeDrill';
+import ProgressBackupPanel from './components/ProgressBackupPanel';
 import { getRoundDrill } from './services/mistakeBook/drillProgress';
 import { applySeedWordMistakes } from './services/mistakeBook/vocabLink';
 import { getStreak, getUserData, GACHA_COST } from './services/gamification';
 import { getActiveExamReviewSets, getWordsForExamSet, getWordsForDayGroup, ExamReviewSet } from './services/examReviewSets';
 import { getVisibleGrammarChapters, getVisiblePassageChapters } from './services/topicReview';
 import { bootCloudSync } from './services/cloudSync';
-import { GraduationCap, Settings, PieChart, Book, Clock, Play, Trophy, Calendar, RefreshCw, Sparkles, Map, PenTool, Flame, Coins, HelpCircle, Headphones, ChevronLeft, Target } from 'lucide-react';
+import { GraduationCap, Settings, PieChart, Book, Clock, Play, Trophy, Calendar, RefreshCw, Sparkles, Map, PenTool, Flame, Coins, HelpCircle, Headphones, ChevronLeft, Target, Download } from 'lucide-react';
 
 const APP_VERSION = '7.1'; // Level 6 Week 19-20 (2026/6/15~6/23) 單字更新 & 關卡進度重置修復
 
 // MENU = 小孩主畫面（練習入口 + 大考快速開始）；PARENT_TOOLS / CUSTOM_TRAINING
 // 是家長專區（分析、單字庫管理、錯題本、詳細練習設定），從 MENU 的齒輪圖示進入。
-type ViewState = 'MENU' | 'PARENT_TOOLS' | 'CUSTOM_TRAINING' | 'GAME' | 'MANAGER' | 'ANALYTICS' | 'LEADERBOARD' | 'DAILY_CHALLENGE' | 'GRAMMAR_CHALLENGE' | 'ADVENTURE_MAP' | 'GALLERY' | 'PHRASE_CHALLENGE' | 'ACHIEVEMENTS' | 'TUTORIAL' | 'CREATIVE_WORKSHOP' | 'PRACTICE' | 'TOPIC_REVIEW' | 'MISTAKE_BOOK' | 'MISTAKE_DRILL';
+type ViewState = 'MENU' | 'PARENT_TOOLS' | 'CUSTOM_TRAINING' | 'GAME' | 'MANAGER' | 'ANALYTICS' | 'LEADERBOARD' | 'DAILY_CHALLENGE' | 'GRAMMAR_CHALLENGE' | 'ADVENTURE_MAP' | 'GALLERY' | 'PHRASE_CHALLENGE' | 'ACHIEVEMENTS' | 'TUTORIAL' | 'CREATIVE_WORKSHOP' | 'PRACTICE' | 'TOPIC_REVIEW' | 'MISTAKE_BOOK' | 'MISTAKE_DRILL' | 'PROGRESS_BACKUP';
 
 function App() {
   const [currentView, setCurrentView] = useState<ViewState>('MENU');
@@ -203,6 +204,8 @@ function App() {
         return <TopicReviewChallenge onBack={() => setCurrentView('MENU')} />;
       case 'MISTAKE_BOOK':
         return <MistakeBookView onBack={() => setCurrentView('PARENT_TOOLS')} />;
+      case 'PROGRESS_BACKUP':
+        return <ProgressBackupPanel onBack={() => setCurrentView('PARENT_TOOLS')} />;
       case 'MISTAKE_DRILL':
         return <MistakeDrill onClose={() => setCurrentView('MENU')} />;
       case 'PARENT_TOOLS': {
@@ -212,6 +215,7 @@ function App() {
           { view: 'MANAGER', icon: <Book size={22} />, title: '單字庫管理', desc: '新增、編輯單字與例句', iconBg: 'bg-amber-100', iconColor: 'text-amber-600' },
           { view: 'MISTAKE_BOOK', icon: <GraduationCap size={22} />, title: '錯題本', desc: '依錯誤類型複習考卷錯題', badge: 'NEW', iconBg: 'bg-rose-100', iconColor: 'text-rose-600' },
           { view: 'LEADERBOARD', icon: <Trophy size={22} />, title: '榮譽榜', desc: '成就徽章與排行榜', iconBg: 'bg-yellow-100', iconColor: 'text-yellow-600' },
+          { view: 'PROGRESS_BACKUP', icon: <Download size={22} />, title: '進度備份', desc: '匯出／匯入女兒的學習進度（搬網址、換平板用）', iconBg: 'bg-emerald-100', iconColor: 'text-emerald-600' },
         ];
         return (
           <div className="max-w-4xl mx-auto p-6 md:p-10 animate-fade-in pb-20">
