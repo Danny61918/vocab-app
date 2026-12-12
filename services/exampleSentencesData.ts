@@ -4603,5 +4603,173 @@ export const EXTRA_SENTENCES: Record<number, string[]> = {
         "The singer is famous for her beautiful voice.",
         "Tainan is famous for its old temples.",
         "Paris is famous for the Eiffel Tower."
+    ],
+    1245: [
+        "Egypt is a very hot country with a lot of sand.",
+        "We saw a movie about Egypt in class.",
+        "My uncle took a long trip to Egypt last year.",
+        "Egypt is famous for its pyramids and the River Nile.",
+        "I want to visit Egypt and ride a camel."
+    ],
+    1246: [
+        "The mummy in the museum is very, very old.",
+        "Some mummies are wrapped in long white cloth.",
+        "I saw a scary mummy in a cartoon.",
+        "The children were afraid of the mummy at the party.",
+        "Mummies were made in Egypt a long time ago."
+    ],
+    1247: [
+        "The pharaoh lived in a big and beautiful palace.",
+        "A pharaoh wore a gold headdress on his head.",
+        "The pharaoh was buried in a tomb inside a pyramid.",
+        "Everyone in Egypt listened to the pharaoh.",
+        "I drew a picture of a pharaoh for my homework."
+    ],
+    1248: [
+        "I put a bandage on my knee after I fell down.",
+        "The nurse gave me a new bandage.",
+        "Please get a bandage from the first aid box.",
+        "My finger hurts, so I need a bandage.",
+        "The bandage keeps the cut clean and safe."
+    ],
+    1249: [
+        "I believe in myself, so I never give up.",
+        "Do you believe in ghosts?",
+        "Many people believe in kind and honest friends.",
+        "My little brother believes in Santa Claus.",
+        "We believe in our teacher because she is always fair."
+    ],
+    1250: [
+        "The class was divided into four small groups.",
+        "The pizza was divided into eight pieces.",
+        "The book is divided into three parts.",
+        "The money was divided into two bags.",
+        "The playground is divided into two parts for big and small kids."
+    ],
+    1251: [
+        "The dancer wore a colorful headdress with long feathers.",
+        "This headdress is made of gold.",
+        "She put a flower headdress on her head.",
+        "The pharaoh's headdress was beautiful but heavy.",
+        "I want to make a headdress for the school play."
+    ],
+    1252: [
+        "The River Nile is in Egypt.",
+        "Many boats sail along the River Nile.",
+        "The River Nile is longer than any river near my home.",
+        "Ancient Egyptians got water from the River Nile.",
+        "We learned about the River Nile in our history lesson."
+    ],
+    1253: [
+        "My grandpa likes farming and grows fresh vegetables.",
+        "Farming is hard work, but it is also fun.",
+        "Many people in the countryside do farming.",
+        "Farming needs sun, water and good land.",
+        "The farmer's son wants to learn farming."
+    ],
+    1254: [
+        "The pyramid is made of big stones.",
+        "We built a small pyramid with blocks.",
+        "There are three famous pyramids in Egypt.",
+        "A pyramid has a wide bottom and a pointed top.",
+        "I want to climb a pyramid one day."
+    ],
+    1255: [
+        "Every country has its own culture.",
+        "I love learning about different cultures.",
+        "Chinese New Year is an important part of our culture.",
+        "Food is a big part of Taiwanese culture.",
+        "The museum shows the culture of ancient Egypt."
+    ],
+    1256: [
+        "You should sleep at least eight hours every night.",
+        "I read at least one book every week.",
+        "It takes at least ten minutes to walk to school.",
+        "Please drink at least four cups of water a day.",
+        "At least five students came to the party."
+    ],
+    1257: [
+        "The dog likes to bury bones in the garden.",
+        "We will bury the seeds in the soil.",
+        "Pirates bury their treasure on an island.",
+        "The workers bury the pharaoh in a tomb.",
+        "Squirrels bury nuts for winter."
+    ],
+    1258: [
+        "Plants will die if they don't have water.",
+        "My goldfish died last week, so I felt sad.",
+        "Don't pick the flower, or it will die.",
+        "Some animals die in the cold winter.",
+        "Old trees can die when there is no rain for a long time."
+    ],
+    1259: [
+        "The tomb was dark and quiet.",
+        "The pharaoh's tomb was full of gold.",
+        "We visited an old tomb in Egypt.",
+        "Workers built the tomb inside a pyramid.",
+        "The tomb is a place for people who died."
+    ],
+    1260: [
+        "Please wrap the gift with pretty paper.",
+        "Mom wraps my sandwich in a paper bag.",
+        "I wrap a warm scarf around my neck in winter.",
+        "They wrap the mummy in long white cloth.",
+        "Can you wrap this present for my friend?"
+    ],
+    1261: [
+        "A bird has a lot of soft feathers.",
+        "I found a blue feather on the ground.",
+        "The peacock has colorful feathers.",
+        "My pillow is full of feathers.",
+        "The feather is light and falls slowly."
+    ],
+    1262: [
+        "I am anxious about the English test tomorrow.",
+        "She was anxious about meeting new classmates.",
+        "Dad is anxious about driving in the rain.",
+        "Are you anxious about speaking in front of the class?",
+        "The boy was anxious about losing his bag."
+    ],
+    1263: [
+        "We have two guests at home today.",
+        "My mother cooked a big dinner for the guests.",
+        "The guests are waiting in the living room.",
+        "Please welcome our special guest.",
+        "The hotel guest asked for a map."
+    ],
+    1264: [
+        "I need a ticket to get into the zoo.",
+        "Dad bought two tickets for the movie.",
+        "Please show your ticket at the gate.",
+        "She lost her train ticket on the way.",
+        "The ticket for the concert is very cheap."
+    ],
+    1265: [
+        "The roller coaster is my favorite ride.",
+        "The little kids love the merry-go-round ride.",
+        "This ride is too scary for me.",
+        "We waited in line for a long time for the ride.",
+        "The Ferris wheel is a slow and safe ride."
+    ],
+    1266: [
+        "Please write your answer on the line.",
+        "I know the answer to question five.",
+        "The teacher is checking our answers.",
+        "Your answer is correct, well done!",
+        "Her answer made everyone laugh."
+    ],
+    1267: [
+        "She won an award for her beautiful drawing.",
+        "The class got an award for being clean and neat.",
+        "He was proud of his award.",
+        "The award is a golden cup.",
+        "I hope to win an award in the singing contest."
+    ],
+    1268: [
+        "Come here at once!",
+        "He did his homework at once.",
+        "When the bell rang, we went outside at once.",
+        "Please call me back at once.",
+        "She stood up at once and ran to the door."
     ]
 };

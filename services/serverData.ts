@@ -1263,7 +1263,31 @@ const serverData: Word[] = [
     { "id": 1241, "date": "2026-12-11", "english": "keyboard", "chinese": "電子琴；鍵盤", "part_of_speech": "(n.)", "example": "The girl reached out her hands to the keyboard and began to play. Everyone in the audience enjoyed her soft music." },
     { "id": 1242, "date": "2026-12-11", "english": "music lesson", "chinese": "音樂課", "part_of_speech": "(n.)", "example": "In my music lesson, I played the piano and practiced a new song." },
     { "id": 1243, "date": "2026-12-11", "english": "modern", "chinese": "現代的", "part_of_speech": "(adj.)", "example": "Does she study classical ballet or modern ballet?" },
-    { "id": 1244, "date": "2026-12-11", "english": "be famous for", "chinese": "因…而出名", "part_of_speech": "(ph.)", "example": "Din Tai Fung is famous for its delicious xiao long bao." }
+    { "id": 1244, "date": "2026-12-11", "english": "be famous for", "chinese": "因…而出名", "part_of_speech": "(ph.)", "example": "Din Tai Fung is famous for its delicious xiao long bao." },
+    { "id": 1245, "date": "2026-12-14", "english": "Egypt", "chinese": "埃及", "part_of_speech": "(n.)", "example": "Many tourists visit Egypt to take photos with the pyramids." },
+    { "id": 1246, "date": "2026-12-14", "english": "mummy", "chinese": "木乃伊", "part_of_speech": "(n.)", "example": "Many people visit the museum because they want to see a real Egyptian mummy that is thousands of years old." },
+    { "id": 1247, "date": "2026-12-14", "english": "pharaoh", "chinese": "法老", "part_of_speech": "(n.)", "example": "A pharaoh was a great and rich king who ruled the whole land of Egypt long ago." },
+    { "id": 1248, "date": "2026-12-14", "english": "bandage", "chinese": "繃帶", "part_of_speech": "(n.)", "example": "Mom put a bandage on Amy's finger because she cut it while cooking." },
+    { "id": 1249, "date": "2026-12-14", "english": "believe in", "chinese": "相信；信奉", "part_of_speech": "(ph.)", "example": "Grandma says she doesn't believe in ghosts, but I think they're real." },
+    { "id": 1250, "date": "2026-12-14", "english": "be divided into", "chinese": "被分成…", "part_of_speech": "(ph.)", "example": "The cookies were divided into three bags." },
+    { "id": 1251, "date": "2026-12-16", "english": "headdress", "chinese": "頭飾", "part_of_speech": "(n.)", "example": "The traditional headdress is too heavy, and I don't want to wear it because I might get a headache." },
+    { "id": 1252, "date": "2026-12-16", "english": "the River Nile", "chinese": "尼羅河", "part_of_speech": "(n.)", "example": "The River Nile is the longest and most important river in Egypt." },
+    { "id": 1253, "date": "2026-12-16", "english": "farming", "chinese": "農業；農耕", "part_of_speech": "(n.)", "example": "Most ancient Egyptians lived next to the River Nile because the land was good for farming." },
+    { "id": 1254, "date": "2026-12-16", "english": "pyramid", "chinese": "金字塔", "part_of_speech": "(n.)", "example": "Lidia went to Egypt this summer to visit the great pyramids and showed us beautiful photos." },
+    { "id": 1255, "date": "2026-12-16", "english": "culture", "chinese": "文化", "part_of_speech": "(n.)", "example": "In our history class, we learn about cultures from different countries, including their traditions, clothing, and festivals." },
+    { "id": 1256, "date": "2026-12-16", "english": "at least", "chinese": "至少", "part_of_speech": "(ph.)", "example": "Some people recommend eating an apple at least once a day because it is good for our health." },
+    { "id": 1257, "date": "2026-12-17", "english": "bury", "chinese": "埋葬", "part_of_speech": "(v.)", "example": "My grandfather taught me how to bury seeds in the ground so they can grow into beautiful flowers." },
+    { "id": 1258, "date": "2026-12-17", "english": "die", "chinese": "死亡", "part_of_speech": "(v.)", "example": "All wild animals in the forest need clean water and fresh food every day, or they will die." },
+    { "id": 1259, "date": "2026-12-17", "english": "tomb", "chinese": "墳墓", "part_of_speech": "(n.)", "example": "Workers built a dark stone tomb inside the big pyramid to keep the rich pharaoh safe forever." },
+    { "id": 1260, "date": "2026-12-17", "english": "wrap", "chinese": "包；裹", "part_of_speech": "(v.)", "example": "Because it's really cold in winter, you should wrap a scarf around your neck." },
+    { "id": 1261, "date": "2026-12-17", "english": "feather", "chinese": "羽毛", "part_of_speech": "(n.)", "example": "A peacock has long, colorful feathers that look like beautiful fans when it opens its tail." },
+    { "id": 1262, "date": "2026-12-17", "english": "be anxious about", "chinese": "擔憂", "part_of_speech": "(ph.)", "example": "The students were anxious about taking the big test." },
+    { "id": 1263, "date": "2026-12-18", "english": "guest", "chinese": "客人；賓客", "part_of_speech": "(n.)", "example": "My parents often invite guests to our house for dinner, and my mother always prepares delicious food for them." },
+    { "id": 1264, "date": "2026-12-18", "english": "ticket", "chinese": "票；入場券", "part_of_speech": "(n.)", "example": "Please keep your ticket safe because you need to show it before getting on the train." },
+    { "id": 1265, "date": "2026-12-18", "english": "ride", "chinese": "供人乘坐的遊樂裝置", "part_of_speech": "(n.)", "example": "My favorite ride is the Ferris wheel at the amusement park because I can see the whole park from high above." },
+    { "id": 1266, "date": "2026-12-18", "english": "answer", "chinese": "回答；答案", "part_of_speech": "(n.)", "example": "The students write their answers on the paper and check them carefully before they hand it in." },
+    { "id": 1267, "date": "2026-12-18", "english": "award", "chinese": "獎品", "part_of_speech": "(n.)", "example": "Kenny got an award from his school for being the best student in his class because he always studies hard and helps his classmates." },
+    { "id": 1268, "date": "2026-12-18", "english": "at once", "chinese": "立刻", "part_of_speech": "(ph.)", "example": "When Julia heard that her mother was sick, she went home at once to take care of her." }
 ];
 
 export default serverData; 
