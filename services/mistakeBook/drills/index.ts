@@ -1,4 +1,6 @@
 import { DrillItem } from './types';
+import drills20261208 from './2026-12-08';
+import drills20261204 from './2026-12-04';
 import drills20261028 from './2026-10-28';
 import drills20261104 from './2026-11-04';
 import drills20261110 from './2026-11-10';
@@ -22,6 +24,8 @@ import { KID_EXPLAIN } from './kidExplain';
 // (ids look like `supp.<skillId>#vN`, no seed mistake).
 const RAW_DRILLS: DrillItem[] = [
   // Newest exam first: ties inside a skill are broken by position in this list, so the most recent mistakes surface first.
+  ...drills20261208,
+  ...drills20261204,
   ...presentContinuous,
   ...drills20261110,
   ...drills20261028,

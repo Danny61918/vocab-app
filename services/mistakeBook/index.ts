@@ -23,6 +23,8 @@ import data20261120 from './data/2026-11-20';
 import data20261124 from './data/2026-11-24';
 import data20261127 from './data/2026-11-27';
 import data20261201 from './data/2026-12-01';
+import data20261204 from './data/2026-12-04';
+import data20261208 from './data/2026-12-08';
 
 // Flat list across every imported exam, newest exam last. Add a new
 // data/<exam-date>.ts + one import line here for each new exam (mirrors
@@ -52,6 +54,8 @@ export const ALL_MISTAKES: MistakeRecord[] = [
   ...data20261124,
   ...data20261127,
   ...data20261201,
+  ...data20261204,
+  ...data20261208,
 ];
 
 export function getMistakesByCategory(category: MistakeRecord['errorCategory']): MistakeRecord[] {

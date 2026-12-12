@@ -50,6 +50,7 @@ export const ALL_SKILLS: SkillTag[] = [
   { id: 'G.MODAL.should', domain: 'G', label: 'should／shouldn\'t 給建議（後面接原形、本身不加 s）', legacyCategory: 'verb_tense' },
   { id: 'M.CAP.letter_case', domain: 'M', label: '大小寫（句首大寫、句中不大寫）', legacyCategory: 'capitalization' },
   { id: 'M.PUNCT.comma_period', domain: 'M', label: '逗號、句號與問號', legacyCategory: 'sentence_structure' },
+  { id: 'G.CONJ.so_because', domain: 'G', label: 'so／because 連接句子（so 接結果、because 接原因）', legacyCategory: 'sentence_structure' },
   { id: 'M.COMBINE.missing_words', domain: 'M', label: '合併句子時漏字、多字、漏冠詞', legacyCategory: 'sentence_structure' },
   { id: 'M.SPELL.ing_form', domain: 'M', label: '加 -ing 的拼字規則（去 e、重複字尾、ie→y）', legacyCategory: 'spelling' },
   { id: 'FMT.careless', domain: 'FMT', label: '粗心：漏作答、重複作答、看錯題目', legacyCategory: 'context_carelessness' },
