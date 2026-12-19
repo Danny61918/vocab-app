@@ -1,0 +1,53 @@
+// Hand-written fixes for the generator (keyed by serverData id).
+//   sentences: replace the library sentences (each must contain `match` / the word exactly)
+//   box / mc: the exact sentence to use for the word-box item / the choice question
+//   match / answer: text to blank and the answer shown (default: the word itself)
+//   distractors / prepDistractors: fixed wrong options (default: picked from the same island)
+module.exports = {
+  1089: { sentences: ['My ear hurts. I think I have an earache.', 'I cannot hear well today because I have a bad earache in my left ear.'] },
+  1093: { sentences: ['My tooth hurts a lot. I think I have a toothache.', 'The dentist checked my teeth because I had a toothache.'] },
+  1096: { sentences: ['My head hurts. I have a bad headache.', 'Loud music gives my dad a headache, so he puts on his earplugs.'] },
+  1097: { sentences: ['Do you feel better today, Amy?', 'I feel tired after the long race.'] },
+  1099: { sentences: ['What is the matter? You look very sad.', 'What is the matter with your leg? Did you fall down?'] },
+  1126: { match: 'a lift', answer: 'a lift', sentences: ['It is raining. Can you give me a lift to school, Dad?', 'My uncle gave us a lift to the train station in his car.'], distractors: ['a portion', 'a pulse'] },
+  1157: { sentences: ['When we run, our hearts beat fast like a drum.', 'Our hearts beat about seventy times every minute.'], distractors: ['multiply', 'press'] },
+  537: { sentences: ['The king lived in a big palace with his family.', 'Long ago, the king of Egypt was called a pharaoh.'] },
+  539: { sentences: ['The queen wore a beautiful gold crown.', 'The king and the queen waved to the people.'] },
+  387: { sentences: ['The nurse was very kind to the sick boy.', 'It was kind of you to help me carry the boxes.'] },
+  277: { sentences: ['The farmer made a scarecrow to scare away the birds.', 'Our dog barks to scare away strangers.'] },
+  380: { sentences: ['It is polite to say thank you.', 'Please be polite to the guests at the party.'] },
+  // ---- fixes from the Opus blind-solve review (2026-12-19) ----
+  1181: { box: "My throat hurts. I have a sore throat, so I can't sing today.", distractors: ['wrist', 'pulse'] },
+  1182: { distractors: ['healthy', 'still'] },
+  1139: { box: 'Regular exercise, like running and swimming, helps us stay healthy.', distractors: ['multiply', 'pump'] },
+  1152: { mc: "The teacher held up her thumb to say 'Good job!'" },
+  1173: { box: 'After I ran around the playground, my heart rate was 120 BPM.', mc: 'My heart beats 80 times a minute, so my heart rate is 80 BPM.', distractors: ['fizzy drink', 'sore throat'] },
+  1206: { box: 'I add and subtract numbers for my math homework after dinner.', mc: 'My brother is very good at math. He can add big numbers fast.' },
+  1223: { distractors: ['kind', 'hungry'] },
+  1165: { mc: 'Playing near the fire is a big danger for little children.' },
+  1213: { distractors: ['become', 'travel'] },
+  1214: { prepDistractors: ['of', 'to'] },
+  1175: { box: 'Fresh fruit and vegetables are very healthy for children.' },
+  1151: { box: 'Point your finger at the word you are reading.' },
+  1199: { box: 'We run and play ball games in P.E. class.' },
+  1241: { box: 'I type on the computer with a keyboard.' },
+  1230: { box: 'I took a photograph of my grandparents with my camera.' },
+  1272: { box: 'The ancient people prayed to a god for rain. He was big and strong.' },
+  539: { box: 'The queen wore a beautiful gold crown and a long dress.', mc: 'The king and the queen waved to the people.' },
+  1237: { box: 'TV reporters report what happens around the world every day.' },
+  // ---- second review round (2026-12-19) ----
+  1207: { box: 'We learn about mountains, rivers and countries on a big map in geography class.', mc: 'My geography teacher showed us many countries and rivers on a big map.', distractors: ['P.E.', 'topic'] },
+  1247: { box: 'The pharaoh was the king of Egypt, and he lived in a big and beautiful palace.' },
+  1278: { box: "Tom wants 9:00 and Amy wants 10:00. They can't agree on the time of the picnic." },
+  1091: { distractors: ['matter', 'poster'] },
+  1098: { distractors: ['healthy', 'important'] },
+  1153: { distractors: ['adult', 'pulse rate'] },
+  1200: { distractors: ['runner', 'uniform'] },
+  1240: { distractors: ['art', 'topic'] },
+  1231: { distractors: ['math', 'medal'] },
+  1273: { box: 'She was the goddess of love in the old story.', mc: 'Isis was a famous Egyptian goddess. People prayed to her.' },
+  1143: { distractors: ['danger', 'airport'] },
+  1268: { mc: "Mom said, 'Do it right now!' so he did his homework at once.", distractors: ['at least', 'at the top of'] },
+  1208: { prepDistractors: ['at', 'for'] },
+  1149: { distractors: ['wrist', 'portion'] },
+};

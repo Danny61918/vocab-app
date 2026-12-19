@@ -19,6 +19,8 @@ import TopicReviewChallenge from './components/TopicReviewChallenge';
 import MistakeBookView from './components/MistakeBookView';
 import MistakeDrill from './components/MistakeDrill';
 import ProgressBackupPanel from './components/ProgressBackupPanel';
+import ExamAdventure from './components/ExamAdventure';
+import { getAdventureFor } from './services/examAdventure';
 import { getRoundDrill } from './services/mistakeBook/drillProgress';
 import { applySeedWordMistakes } from './services/mistakeBook/vocabLink';
 import { getStreak, getUserData, GACHA_COST } from './services/gamification';
@@ -31,7 +33,7 @@ const APP_VERSION = '7.1'; // Level 6 Week 19-20 (2026/6/15~6/23) 單字更新 &
 
 // MENU = 小孩主畫面（練習入口 + 大考快速開始）；PARENT_TOOLS / CUSTOM_TRAINING
 // 是家長專區（分析、單字庫管理、錯題本、詳細練習設定），從 MENU 的齒輪圖示進入。
-type ViewState = 'MENU' | 'PARENT_TOOLS' | 'CUSTOM_TRAINING' | 'GAME' | 'MANAGER' | 'ANALYTICS' | 'LEADERBOARD' | 'DAILY_CHALLENGE' | 'GRAMMAR_CHALLENGE' | 'ADVENTURE_MAP' | 'GALLERY' | 'PHRASE_CHALLENGE' | 'ACHIEVEMENTS' | 'TUTORIAL' | 'CREATIVE_WORKSHOP' | 'PRACTICE' | 'TOPIC_REVIEW' | 'MISTAKE_BOOK' | 'MISTAKE_DRILL' | 'PROGRESS_BACKUP';
+type ViewState = 'MENU' | 'PARENT_TOOLS' | 'CUSTOM_TRAINING' | 'GAME' | 'MANAGER' | 'ANALYTICS' | 'LEADERBOARD' | 'DAILY_CHALLENGE' | 'GRAMMAR_CHALLENGE' | 'ADVENTURE_MAP' | 'GALLERY' | 'PHRASE_CHALLENGE' | 'ACHIEVEMENTS' | 'TUTORIAL' | 'CREATIVE_WORKSHOP' | 'PRACTICE' | 'TOPIC_REVIEW' | 'MISTAKE_BOOK' | 'MISTAKE_DRILL' | 'PROGRESS_BACKUP' | 'EXAM_ADVENTURE';
 
 function App() {
   const [currentView, setCurrentView] = useState<ViewState>('MENU');
@@ -82,6 +84,7 @@ function App() {
   const [dateEnd, setDateEnd] = useState<string>('');
   const [dailyWordsCount, setDailyWordsCount] = useState(0);
   const [selectedExamSet, setSelectedExamSet] = useState<ExamReviewSet | null>(null);
+  const [adventureSet, setAdventureSet] = useState<ExamReviewSet | null>(null);
   const activeExamSets = getActiveExamReviewSets();
   // Set when a kid taps an exam-banner pill on the home screen (quick-start a
   // specific day's words without going through the full custom-training
@@ -206,6 +209,19 @@ function App() {
         return <MistakeBookView onBack={() => setCurrentView('PARENT_TOOLS')} />;
       case 'PROGRESS_BACKUP':
         return <ProgressBackupPanel onBack={() => setCurrentView('PARENT_TOOLS')} />;
+      case 'EXAM_ADVENTURE': {
+        const adv = adventureSet ? getAdventureFor(adventureSet.id) : null;
+        if (!adventureSet || !adv) return null;
+        return (
+          <ExamAdventure
+            adventure={adv}
+            label={adventureSet.label}
+            daysLeft={examDaysLeft(adventureSet.examDate)}
+            onClose={() => setCurrentView('MENU')}
+            onOpenGacha={() => setCurrentView('GALLERY')}
+          />
+        );
+      }
       case 'MISTAKE_DRILL':
         return <MistakeDrill onClose={() => setCurrentView('MENU')} />;
       case 'PARENT_TOOLS': {
@@ -469,12 +485,25 @@ function App() {
                           <span className="text-[11px] text-rose-400 font-semibold">{group.wordIds.length} 字</span>
                         </button>
                       ))}
+                      {getAdventureFor(set.id) && (
+                        <button
+                          onClick={() => {
+                            setAdventureSet(set);
+                            setCurrentView('EXAM_ADVENTURE');
+                          }}
+                          className="bg-white hover:scale-[1.02] text-rose-600 px-6 py-3 rounded-2xl font-black text-lg shadow-lg transition"
+                        >
+                          🗺️ 進入大考冒險
+                        </button>
+                      )}
                       {(!set.dayGroups || set.dayGroups.length === 0) && (
                         <button
                           onClick={() => startQuickGame(getWordsForExamSet(set))}
-                          className="bg-white/90 hover:bg-white text-rose-700 px-4 py-2 rounded-xl font-bold text-sm shadow-sm transition"
+                          className={getAdventureFor(set.id)
+                            ? 'text-rose-100 hover:text-white px-3 py-2 font-bold text-xs underline self-center'
+                            : 'bg-white/90 hover:bg-white text-rose-700 px-4 py-2 rounded-xl font-bold text-sm shadow-sm transition'}
                         >
-                          開始複習全部 {set.wordIds.length} 字
+                          {getAdventureFor(set.id) ? `或一次練全部 ${set.wordIds.length} 字` : `開始複習全部 ${set.wordIds.length} 字`}
                         </button>
                       )}
                     </div>
