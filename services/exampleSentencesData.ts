@@ -4771,5 +4771,96 @@ export const EXTRA_SENTENCES: Record<number, string[]> = {
         "When the bell rang, we went outside at once.",
         "Please call me back at once.",
         "She stood up at once and ran to the door."
+    ],
+    1269: [
+        "I do not like fizzy drinks because they make me burp.",
+        "Mom said fizzy drinks are not good for our teeth.",
+        "He bought a cold fizzy drink at the store.",
+        "There is a fizzy drink in the fridge.",
+        "Water is healthier than a fizzy drink."
+    ],
+    1270: [
+        "The runner drank some water after the race.",
+        "My brother wants to be a fast runner.",
+        "Every runner got a number to wear.",
+        "The runner stopped to tie his shoe.",
+        "She is the best runner in our class."
+    ],
+    1271: [
+        "Is this story true or just made up?",
+        "The answer is true, so you get one point.",
+        "I told the true story to my teacher.",
+        "It is not true that the moon is made of cheese.",
+        "Please write T if the sentence is true."
+    ],
+    1272: [
+        "The ancient people prayed to a god for rain.",
+        "Ra was the Egyptian sun god.",
+        "There is a statue of a god in the museum.",
+        "The story is about a brave god and a clever girl.",
+        "People in many countries have their own gods."
+    ],
+    1273: [
+        "The goddess in the story had a beautiful crown.",
+        "Isis was a famous Egyptian goddess.",
+        "They put flowers in front of the goddess statue.",
+        "The goddess helped the farmers grow rice.",
+        "I read a book about a kind goddess."
+    ],
+    1274: [
+        "We saw some Egyptian art at the museum.",
+        "She likes Egyptian food very much.",
+        "An Egyptian boy sat next to me on the plane.",
+        "This is an Egyptian cat statue.",
+        "The Egyptian pyramids are very old and very big."
+    ],
+    1275: [
+        "Your heart pumps blood around your body.",
+        "I feel tired, so my body needs rest.",
+        "He washed his whole body in the bath.",
+        "A mummy is a dead body wrapped in bandages.",
+        "Swimming is good for your body."
+    ],
+    1276: [
+        "I will pick a red balloon.",
+        "You can pick any seat you like.",
+        "The teacher will pick a student to read.",
+        "She picked her favorite dress for the party.",
+        "Which one do you want to pick?"
+    ],
+    1277: [
+        "We watch the news after dinner.",
+        "Do you watch the news with your parents?",
+        "He watches the news to learn about the weather.",
+        "My mom watches the news every morning.",
+        "Children can watch the news with their family."
+    ],
+    1278: [
+        "We agree on the time of the picnic.",
+        "The two friends agree on a plan.",
+        "Can we agree on one movie?",
+        "They finally agreed on a price.",
+        "The class agreed on a rule about the garden."
+    ],
+    1279: [
+        "The teacher asked us to repeat the word.",
+        "Please repeat after me.",
+        "He repeated the same joke three times.",
+        "Repeat the song until you know it.",
+        "I will repeat the story to my little brother."
+    ],
+    1280: [
+        "I spend one hour on my homework every day.",
+        "She spent all her money on stickers.",
+        "How much time do you spend on the computer?",
+        "We will spend the holiday at Grandma's house.",
+        "He does not want to spend too much money."
+    ],
+    1281: [
+        "What kind of fruit do you want?",
+        "This kind of cake is my favorite.",
+        "There are many kinds of animals in the zoo.",
+        "He likes all kinds of sports.",
+        "What kind of pet does she have?"
     ]
 };

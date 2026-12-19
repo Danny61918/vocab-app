@@ -1287,7 +1287,20 @@ const serverData: Word[] = [
     { "id": 1265, "date": "2026-12-18", "english": "ride", "chinese": "供人乘坐的遊樂裝置", "part_of_speech": "(n.)", "example": "My favorite ride is the Ferris wheel at the amusement park because I can see the whole park from high above." },
     { "id": 1266, "date": "2026-12-18", "english": "answer", "chinese": "回答；答案", "part_of_speech": "(n.)", "example": "The students write their answers on the paper and check them carefully before they hand it in." },
     { "id": 1267, "date": "2026-12-18", "english": "award", "chinese": "獎品", "part_of_speech": "(n.)", "example": "Kenny got an award from his school for being the best student in his class because he always studies hard and helps his classmates." },
-    { "id": 1268, "date": "2026-12-18", "english": "at once", "chinese": "立刻", "part_of_speech": "(ph.)", "example": "When Julia heard that her mother was sick, she went home at once to take care of her." }
+    { "id": 1268, "date": "2026-12-18", "english": "at once", "chinese": "立刻", "part_of_speech": "(ph.)", "example": "When Julia heard that her mother was sick, she went home at once to take care of her." },
+    { "id": 1269, "date": "2026-12-21", "english": "fizzy drink", "chinese": "氣泡飲料；汽水", "part_of_speech": "(n.)", "example": "Fizzy drinks have a lot of sugar, so we should not drink them every day." },
+    { "id": 1270, "date": "2026-12-21", "english": "runner", "chinese": "跑者；賽跑選手", "part_of_speech": "(n.)", "example": "The runner in the red shirt was the first one to reach the finish line on Sports Day." },
+    { "id": 1271, "date": "2026-12-21", "english": "true", "chinese": "真實的；正確的", "part_of_speech": "(adj.)", "example": "Is it true that Egyptians built the pyramids more than four thousand years ago?" },
+    { "id": 1272, "date": "2026-12-21", "english": "god", "chinese": "神；男神", "part_of_speech": "(n.)", "example": "In ancient Egypt, people believed that the sun was a god named Ra." },
+    { "id": 1273, "date": "2026-12-21", "english": "goddess", "chinese": "女神", "part_of_speech": "(n.)", "example": "The Egyptians believed that Isis was a goddess who helped people when they were in trouble." },
+    { "id": 1274, "date": "2026-12-21", "english": "Egyptian", "chinese": "埃及的；埃及人的", "part_of_speech": "(adj.)", "example": "The Egyptian pharaohs were buried in big tombs with many beautiful things." },
+    { "id": 1275, "date": "2026-12-21", "english": "body", "chinese": "身體；軀體", "part_of_speech": "(n.)", "example": "Doctors tell us to exercise and eat healthy food to keep our body strong." },
+    { "id": 1276, "date": "2026-12-21", "english": "pick", "chinese": "挑選", "part_of_speech": "(v.)", "example": "Please pick one book from the shelf and read it quietly during free time." },
+    { "id": 1277, "date": "2026-12-21", "english": "watch the news", "chinese": "收看新聞", "part_of_speech": "(ph.)", "example": "My grandfather likes to watch the news on TV every evening after dinner." },
+    { "id": 1278, "date": "2026-12-21", "english": "agree on", "chinese": "對……達成共識", "part_of_speech": "(ph.)", "example": "The students could not agree on a name for their new club, so they voted." },
+    { "id": 1279, "date": "2026-12-21", "english": "repeat", "chinese": "重複；再說一次", "part_of_speech": "(v.)", "example": "Could you repeat the question, please? I did not hear it clearly." },
+    { "id": 1280, "date": "2026-12-21", "english": "spend", "chinese": "花費（金錢、時間）", "part_of_speech": "(v.)", "example": "Tom likes to spend his Saturday afternoons reading comic books in the library." },
+    { "id": 1281, "date": "2026-12-21", "english": "kind", "chinese": "種類", "part_of_speech": "(n.)", "example": "What kind of music do you like best, pop music or rock music?" }
 ];
 
 export default serverData; 

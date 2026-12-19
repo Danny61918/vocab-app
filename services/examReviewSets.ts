@@ -80,6 +80,16 @@ export const EXAM_REVIEW_SETS: ExamReviewSet[] = [
       },
     ],
   },
+  {
+    id: 'exam-2026-12-24',
+    label: '12/24 大考複習',
+    // NOT CONFIRMED: the Week 17 sheet (12/21-12/24) does not print the exam date. 12/24 is the last day of that week,
+    // a placeholder until the parent checks the contact book (earlier guesses were wrong twice).
+    examDate: '2026-12-24',
+    // Week 17 "Vocabulary Review for Big Test" (4 pages, 156 words, no day labels so no dayGroups). Each word maps to its
+    // newest id in serverData; the 13 words that were not in the library yet are 1269-1281 ("kind" has two entries: 387 adj., 1281 n.).
+    wordIds: [1089,1090,1091,1092,1093,1181,1096,1097,1098,1099,1101,1103,1104,1105,1125,1102,1126,1182,1175,1129,1131,1132,1179,1134,1147,1269,1177,1183,1139,1149,1150,1151,1152,1153,1155,1156,1157,1176,1189,1161,1162,1163,1164,1174,1173,1137,1146,1197,1198,1199,1200,1203,1204,1205,1206,1207,1201,1210,1209,1221,1222,1223,1224,1225,1227,1228,1229,1270,1271,1239,1240,1241,1242,1243,1230,1231,1245,1255,1246,1254,1272,1273,1247,1274,1251,1252,1253,537,539,1258,1257,1259,1275,1260,1248,1249,387,1281,1261,1113,1191,1115,1195,1117,1140,1192,1143,1193,277,1165,1167,1168,1169,1170,1211,1212,1213,1215,1216,1217,1218,380,1233,1234,1276,1236,1277,1278,1237,1235,1279,1263,1264,1265,1266,1267,1280,1106,1136,1190,1250,1112,1142,1196,1226,1256,1148,1202,1232,1268,1178,1208,1238,1130,1262,1214,1244],
+  },
 ];
 
 // How long a set stays visible after its (possibly wrong) examDate passes.
